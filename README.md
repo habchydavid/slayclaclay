@@ -1,7 +1,7 @@
 # Slay Cla
 
 Landing page for **Slay Cla**: handmade clay lighter cases. Made with love, styled to slay.
-Instagram: [@slayclaclay](https://www.instagram.com/slayclaclay/)
+Live site: https://habchydavid.github.io/slayclaclay/ · Instagram: [@slayclaclay](https://www.instagram.com/slayclaclay/)
 
 A single static page: `index.html` with Tailwind (Play CDN) and plain JavaScript. There is no build step.
 
