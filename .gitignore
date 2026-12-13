@@ -1,0 +1,16 @@
+# Local tool output
+.playwright-mcp/
+.taste-skill/
+shots/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+.claude/settings.local.json

@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slay Cla — Handmade clay lighter cases</title>
+  <meta name="description" content="Handmade clay lighter cases, sculpted and painted by hand one at a time. Made with love, styled to slay." />
+  <meta property="og:title" content="Slay Cla — Handmade clay lighter cases" />
+  <meta property="og:description" content="Made with love, styled to slay." />
+  <meta property="og:image" content="assets/case-e-fire.jpg" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN, pinned). For production, compile Tailwind instead of using the CDN. -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:     '#0a0a0a',   // page ground
+            coal:    '#121212',   // raised surface
+            ash:     '#1c1c1c',   // borders / cards
+            smoke:   '#8a8a8a',   // muted text
+            bone:    '#f2f0eb',   // primary text
+            flame:   '#ff5a1f',   // accent (electric orange)
+            flameHi: '#ff7a47',
+          },
+          fontFamily: {
+            sans: ['Archivo', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          maxWidth: { wrap: '1320px' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { --ease-out: cubic-bezier(.22,1,.36,1); --nav-h: 72px; }
+    html { background:#0a0a0a; }
+    body { font-family: Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+    /* Display type: wide + heavy */
+    .display { font-stretch: 125%; font-weight: 850; letter-spacing: -0.02em; line-height: .92; text-transform: uppercase; }
+    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+
+    /* ---------- Buttons: step on hover, press on click ---------- */
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:48px; padding:0 1.6rem;
+           font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; border-radius:999px;
+           transition: background-color .25s var(--ease-out), color .25s var(--ease-out), transform .2s var(--ease-out), border-color .25s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.97); transition-duration:.08s; }
+    .btn-primary { background:#ff5a1f; color:#0a0a0a; border:1.5px solid #ff5a1f; }
+    .btn-primary:hover { background:transparent; color:#ff5a1f; }
+    .btn-light { background:#f2f0eb; color:#0a0a0a; border:1.5px solid #f2f0eb; }
+    .btn-light:hover { background:transparent; color:#f2f0eb; }
+    .btn-ghost { background:transparent; color:#f2f0eb; border:1.5px solid #2a2a2a; }
+    .btn-ghost:hover { border-color:#f2f0eb; }
+    .btn[disabled] { opacity:.35; pointer-events:none; }
+    .btn .arrow { transition: transform .25s var(--ease-out); }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* Underline that draws on hover */
+    .link-draw { position:relative; }
+    .link-draw::after { content:""; position:absolute; left:0; right:0; bottom:-4px; height:1.5px; background:currentColor;
+                        transform:scaleX(0); transform-origin:right; transition:transform .35s var(--ease-out); }
+    .link-draw:hover::after, .link-draw[aria-expanded="true"]::after { transform:scaleX(1); transform-origin:left; }
+
+    /* Focus ring */
+    :focus-visible { outline:2px solid #ff5a1f; outline-offset:3px; border-radius:6px; }
+
+    /* ---------- Nav ---------- */
+    .nav { transition: background-color .3s, border-color .3s, backdrop-filter .3s; }
+    .nav.is-scrolled { background:rgba(10,10,10,.82); backdrop-filter: blur(14px); border-color:#1c1c1c; }
+    .mega { opacity:0; visibility:hidden; transform:translateY(-8px); transition: opacity .25s var(--ease-out), transform .25s var(--ease-out), visibility 0s .25s; }
+    .mega.is-open { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+
+    /* ---------- Image frames: hover zoom + parallax ---------- */
+    .frame { position:relative; overflow:clip; background:#121212; }
+    .frame .px { position:absolute; inset:-8% 0; will-change:transform; }
+    .frame img { width:100%; height:100%; object-fit:cover; transition: transform .9s var(--ease-out); }
+    .frame > img { position:absolute; inset:0; } /* fill the frame's set shape, whatever the photo's own shape */
+    .zoom:hover img, a:hover > .frame img { transform: scale(1.03); }
+
+    /* Product card lift */
+    .card { transition: transform .3s var(--ease-out), border-color .3s; }
+    .card:hover { transform: translateY(-2px); border-color:#333; }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal { opacity:0; transform: translateY(28px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+    .reveal.is-in { opacity:1; transform:none; }
+    .reveal[data-delay="1"] { transition-delay:.1s; } .reveal[data-delay="2"] { transition-delay:.2s; } .reveal[data-delay="3"] { transition-delay:.3s; }
+
+    /* Hero entrance (once on load) */
+    .enter { opacity:0; transform: translateY(24px); animation: enter 1s var(--ease-out) forwards; }
+    .enter-2 { animation-delay:.15s } .enter-3 { animation-delay:.3s } .enter-4 { animation-delay:.45s }
+    @keyframes enter { to { opacity:1; transform:none; } }
+
+    /* ---------- Drawer / modal / chat ---------- */
+    .overlay { opacity:0; visibility:hidden; transition: opacity .35s var(--ease-out), visibility 0s .35s; }
+    .overlay.is-open { opacity:1; visibility:visible; transition-delay:0s; }
+    .drawer { transform: translateX(100%); transition: transform .45s var(--ease-out); }
+    .drawer.is-open { transform:none; }
+
+    .modal-box { opacity:0; transform: translateY(16px) scale(.98); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
+    .overlay.is-open .modal-box { opacity:1; transform:none; }
+    .step { display:none; }
+    .step.is-active { display:block; animation: stepIn .45s var(--ease-out); }
+    .step.is-back { animation-name: stepInBack; }
+    @keyframes stepIn { from { opacity:0; transform: translateX(24px); } to { opacity:1; transform:none; } }
+    @keyframes stepInBack { from { opacity:0; transform: translateX(-24px); } to { opacity:1; transform:none; } }
+
+    .tile { transition: border-color .2s, background-color .2s, transform .2s var(--ease-out); }
+    .tile:hover { transform: translateY(-2px); border-color:#444; }
+    .tile:has(input:checked) { border-color:#ff5a1f; background: rgba(255,90,31,.08); }
+    .tile:has(input:focus-visible) { outline:2px solid #ff5a1f; outline-offset:3px; }
+    .tile .check { transform: scale(0); transition: transform .25s var(--ease-out); }
+    .tile:has(input:checked) .check { transform: scale(1); }
+
+    .field { width:100%; min-height:48px; background:#0a0a0a; border:1.5px solid #2a2a2a; border-radius:12px; padding:0 14px; color:#f2f0eb; transition:border-color .2s; }
+    .field:hover { border-color:#3a3a3a; }
+    .field:focus { outline:none; border-color:#ff5a1f; }
+    .field[aria-invalid="true"] { border-color:#ff4d4d; }
+    select.field { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a8a8a' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position: right 14px center; padding-right:38px; }
+
+    .chat-panel { opacity:0; visibility:hidden; transform: translateY(12px) scale(.97); transform-origin: bottom right;
+                  transition: opacity .3s var(--ease-out), transform .3s var(--ease-out), visibility 0s .3s; }
+    .chat-panel.is-open { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+    .chat-btn { transition: transform .25s var(--ease-out), background-color .25s; }
+    .chat-btn:hover { transform: translateY(-2px) scale(1.04); }
+    .chat-btn:active { transform: scale(.95); }
+
+    /* Marquee in hero bottom */
+    .marquee-track { animation: marquee 30s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+      .reveal, .enter { opacity:1 !important; transform:none !important; }
+      .marquee-track { animation:none; }
+    }
+
+    /* ---------- Slay Cla brand ---------- */
+    .logo { display:inline-flex; align-items:flex-end; gap:3px; line-height:1; color:#f2f0eb; }
+    .logo-slay { font-weight:900; font-stretch:100%; font-size:30px; letter-spacing:-.045em; }
+    .logo-cla { font-family:"JetBrains Mono", monospace; font-size:10px; font-weight:500; letter-spacing:.12em; color:#ff5a1f; padding-bottom:4px; }
+    .logo-lg .logo-slay { font-size:64px; } .logo-lg .logo-cla { font-size:16px; padding-bottom:9px; }
+    .ar { font-family: "Segoe UI", Tahoma, system-ui, sans-serif; letter-spacing:0 !important; text-transform:none !important; font-stretch:100%; }
+
+    /* Hero reel: full-bleed on phones, a tilted 9:16 card on desktop */
+    #heroContent { pointer-events:none; }
+    #heroContent a, #heroContent button, #heroContent h1, #heroContent p { pointer-events:auto; }
+    .hero-reel { position:absolute; inset:0; overflow:hidden; background:#121212; }
+    .hero-reel video { width:100%; height:100%; object-fit:cover; display:block; }
+    .hero-reel::after { content:""; position:absolute; inset:0; pointer-events:none;
+                        background: linear-gradient(to top, #0a0a0a 6%, rgba(10,10,10,.62) 48%, rgba(10,10,10,.38)); }
+    .reel-sound { display:none; }
+    @media (min-width: 1024px) {
+      .hero-reel { inset:auto; top:50%; right:max(32px, calc((100% - 1320px) / 2 + 32px)); translate:0 -56%; rotate:3deg;
+                   width:clamp(250px, 21vw, 320px); aspect-ratio:9/16; border-radius:28px; border:1px solid rgba(242,240,235,.16);
+                   box-shadow: 0 40px 90px rgba(0,0,0,.65); transition: rotate .6s cubic-bezier(.22,1,.36,1), scale .6s cubic-bezier(.22,1,.36,1); }
+      .hero-reel:hover { rotate:0deg; scale:1.02; }
+      .hero-reel::after { background: linear-gradient(to top, rgba(10,10,10,.55), transparent 32%); }
+      .reel-sound { display:inline-flex; align-items:center; gap:8px; position:absolute; z-index:2; left:14px; bottom:14px; min-height:40px; padding:0 14px;
+                    border-radius:999px; background:rgba(10,10,10,.6); backdrop-filter:blur(8px); color:#f2f0eb; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+                    border:1px solid rgba(242,240,235,.2); transition: background-color .25s, color .25s, transform .2s; }
+      .reel-sound:hover { background:#ff5a1f; color:#0a0a0a; transform: translateY(-2px); }
+      .reel-sound[aria-pressed="true"] { background:#f2f0eb; color:#0a0a0a; }
+    }
+  </style>
+</head>
+
+<body class="bg-ink text-bone antialiased is-loading">
+  <!-- Preloader -->
+  <div id="loader" aria-hidden="true">
+    <div class="l-word display"><span>S</span><span>L</span><span>A</span><span>Y</span><span class="text-flame">.</span></div>
+    <div class="l-bar"><i></i></div>
+  </div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-flame focus:text-ink focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+
+  <!-- =========================================================
+       ANNOUNCEMENT BAR
+       ========================================================= -->
+  <div class="bg-flame text-ink">
+    <div class="mx-auto max-w-wrap px-4 sm:px-8 h-10 flex items-center justify-center gap-3 text-[13px] font-semibold">
+      <span>Get 15% off your first order</span>
+      <button type="button" data-open-perk class="underline underline-offset-4 decoration-2 hover:no-underline min-h-[40px]">Unlock it</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION
+       ========================================================= -->
+  <header id="nav" class="nav sticky top-0 z-40 border-b border-transparent">
+    <nav class="mx-auto max-w-wrap px-4 sm:px-8 h-[72px] flex items-center justify-between" aria-label="Main">
+      <!-- Logo: swap the wordmark for your SVG logo -->
+      <a href="#top" class="logo" aria-label="Slay Cla home"><span class="logo-slay">Slay</span><span class="logo-cla">CLA</span></a>
+
+      <ul class="hidden lg:flex items-center gap-10 text-[13px] font-semibold tracking-[.14em]">
+        <li class="relative" id="shopItem">
+          <button type="button" id="shopBtn" class="link-draw flex items-center gap-1.5 py-6" aria-expanded="false" aria-controls="megaMenu">
+            SHOP
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+        </li>
+        <li><a href="#about" class="link-draw py-6">ABOUT</a></li>
+        <li><a href="#custom" class="link-draw py-6">CUSTOM</a></li>
+        <li><a href="#contact" class="link-draw py-6">CONTACT</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2 sm:gap-5">
+        <a href="#login" class="hidden sm:inline-flex items-center min-h-[44px] text-[13px] font-semibold link-draw">Log in</a>
+        <button type="button" id="cartBtn" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-ash hover:border-bone transition-colors text-[13px] font-semibold" aria-controls="cartDrawer" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+          Cart <span id="cartCount" class="min-w-[20px] h-5 px-1.5 rounded-full bg-flame text-ink text-[11px] font-bold inline-flex items-center justify-center">0</span>
+        </button>
+        <button type="button" id="menuBtn" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full border border-ash" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Megamenu -->
+    <div id="megaMenu" class="mega absolute left-0 right-0 top-full bg-coal border-y border-ash hidden lg:block" role="region" aria-label="Shop categories">
+      <div class="mx-auto max-w-wrap px-8 py-10 grid grid-cols-12 gap-8">
+        <div class="col-span-3 flex flex-col gap-6">
+          <p class="eyebrow text-smoke">Shop by category</p>
+          <ul class="space-y-3 text-2xl font-bold">
+            <li><a href="#signature" class="link-draw">Signature Cases</a></li>
+            <li><a href="#initials" class="link-draw">Initial Cases</a></li>
+            <li><a href="#custom" class="link-draw">Custom Orders</a></li>
+          </ul>
+          <a href="#best-sellers" class="mt-auto text-sm text-smoke hover:text-bone transition-colors">Shop all products →</a>
+        </div>
+        <!-- Megamenu tiles: replace src with your category images -->
+        <a href="#signature" class="col-span-3 group">
+          <div class="frame aspect-[4/5] rounded-2xl"><img src="assets/case-face-smoke.jpg" alt="Smoking-lips clay lighter case with black shades" class="object-[50%_55%]" /></div>
+          <p class="mt-3 font-semibold">Signature Cases</p>
+        </a>
+        <a href="#initials" class="col-span-3 group">
+          <div class="frame aspect-[4/5] rounded-2xl"><img src="assets/case-r-graffiti.jpg" alt="Black clay lighter case with a raised white R" /></div>
+          <p class="mt-3 font-semibold">Initial Cases</p>
+        </a>
+        <a href="#custom" class="col-span-3 group">
+          <div class="frame aspect-[4/5] rounded-2xl"><img src="assets/case-poker-workbench.jpg" alt="Green poker-themed clay case on the work table" /></div>
+          <p class="mt-3 font-semibold">Custom Orders</p>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu (full screen) -->
+  <div id="mobileMenu" class="overlay fixed inset-0 z-50 bg-ink lg:hidden" aria-hidden="true">
+    <div class="px-4 h-[72px] flex items-center justify-between border-b border-ash">
+      <span class="logo"><span class="logo-slay">Slay</span><span class="logo-cla">CLA</span></span>
+      <button type="button" data-close-menu class="w-11 h-11 inline-flex items-center justify-center rounded-full border border-ash" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="px-4 py-8" aria-label="Mobile">
+      <details class="border-b border-ash group" open>
+        <summary class="display text-4xl py-4 cursor-pointer list-none flex items-center justify-between">Shop <span class="text-flame text-2xl transition-transform group-open:rotate-45">+</span></summary>
+        <ul class="pb-6 space-y-1 text-lg text-smoke">
+          <li><a href="#signature" data-close-menu class="block py-2 hover:text-bone">Signature Cases</a></li>
+          <li><a href="#initials" data-close-menu class="block py-2 hover:text-bone">Initial Cases</a></li>
+          <li><a href="#custom" data-close-menu class="block py-2 hover:text-bone">Custom Orders</a></li>
+        </ul>
+      </details>
+      <a href="#about" data-close-menu class="display text-4xl block py-4 border-b border-ash">About</a>
+      <a href="#custom" data-close-menu class="display text-4xl block py-4 border-b border-ash">Custom</a>
+      <a href="#contact" data-close-menu class="display text-4xl block py-4 border-b border-ash">Contact</a>
+      <a href="#login" data-close-menu class="block mt-8 text-lg font-semibold">Log in</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- =========================================================
+         HERO — "Styled to slay" + brand reel
+         Drop a background video in: uncomment the <video> and set src + poster.
+         ========================================================= -->
+    <section id="top" class="relative isolate min-h-[calc(100svh-112px)] flex flex-col overflow-clip">
+      <div class="absolute inset-0 -z-10">
+        <img src="assets/case-e-fire.jpg" alt="" class="hero-media w-full h-full object-cover" />
+        <div id="heroGlow" class="absolute inset-0"></div>
+        <canvas id="embers" class="absolute inset-0 w-full h-full"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20"></div>
+        <!-- Brand reel: full-bleed on phones, a 9:16 card on desktop. Replace assets/reel.mp4 with a new cut any time. -->
+        <div class="hero-reel" data-cursor="Reel">
+          <video muted loop playsinline preload="auto" poster="assets/reel-poster.jpg" aria-label="Slay Cla brand reel">
+            <source src="assets/reel.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="reel-sound" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
+            <span>Sound off</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="heroContent" class="mx-auto max-w-wrap w-full px-4 sm:px-8 lg:pr-[420px] flex-1 flex flex-col justify-end pb-16 sm:pb-24 pt-24">
+        <p class="eyebrow text-flame enter"><span class="ar" lang="ar" dir="rtl">مين أخد القداحة؟</span> 👀 · Handmade clay lighter cases</p>
+        <h1 class="display mt-5 text-[clamp(3.4rem,12vw,9rem)] max-w-[10ch] enter enter-2">Styled to slay</h1>
+        <div class="mt-8 flex flex-col gap-8">
+          <p class="max-w-[44ch] text-lg sm:text-xl text-bone/85 leading-relaxed enter enter-3">
+            Clay lighter cases, sculpted and painted by hand one at a time. Made with love, and loud enough that nobody walks off with your lighter again.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 enter enter-4">
+            <a href="#products" class="btn btn-light w-full sm:w-auto">View Products <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="#custom" class="btn btn-ghost w-full sm:w-auto">Order a Custom Case</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee strip -->
+      <div class="border-y border-ash bg-ink/70 backdrop-blur-sm overflow-clip" aria-hidden="true">
+        <div class="marquee-track flex w-max gap-12 py-4 eyebrow text-smoke whitespace-nowrap">
+          <span>Handmade clay</span><span class="text-flame">✦</span><span>One of one</span><span class="text-flame">✦</span><span>Custom initials</span><span class="text-flame">✦</span><span>Made with love</span><span class="text-flame">✦</span><span>Styled to slay</span><span class="text-flame">✦</span>
+          <span>Handmade clay</span><span class="text-flame">✦</span><span>One of one</span><span class="text-flame">✦</span><span>Custom initials</span><span class="text-flame">✦</span><span>Made with love</span><span class="text-flame">✦</span><span>Styled to slay</span><span class="text-flame">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PRODUCT SHOWCASE — "The ultimate smoker flex"
+         ========================================================= -->
+    <section id="products" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-wrap px-4 sm:px-8">
+        <div class="flex flex-col gap-6 mb-16 sm:mb-24">
+          <h2 class="display text-[clamp(2.6rem,7vw,6rem)] reveal">The ultimate smoker flex</h2>
+          <p class="max-w-[52ch] text-smoke text-lg reveal" data-delay="1">Every case is built by hand around a classic lighter, then painted until it has a personality of its own. Two ways to carry one.</p>
+        </div>
+
+        <!-- ---- Signature cases (image left) ---- -->
+        <article id="signature" class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center scroll-mt-24">
+          <a href="#best-sellers" class="lg:col-span-7 block reveal clip" aria-label="Shop signature cases" data-cursor="Shop">
+            <div class="frame aspect-[4/5] rounded-3xl">
+              <div class="px" data-parallax><img src="assets/case-face-smoke.jpg" alt="Smoking-lips clay lighter case with black shades, in smoke" class="object-[50%_58%]" loading="lazy" /></div>
+              <svg class="spin-badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badgePath1" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" /><text><textPath href="#badgePath1">HANDMADE ✦ ONE OF ONE ✦ SLAY CLA ✦ </textPath></text><path class="badge-flame" d="M60 44c5 7 8 11 8 16a8 8 0 01-16 0c0-4 3-6 4-10 2 2 3 4 3 6 1-4 1-8 1-12z"/></svg>
+            </div>
+          </a>
+          <div class="lg:col-span-5 min-w-0">
+            <p class="eyebrow text-flame reveal">01 — Signature Cases</p>
+            <h3 class="display text-[clamp(2.25rem,11vw,3.75rem)] mt-4 reveal" data-delay="1">Signature cases</h3>
+            <p class="mt-5 text-smoke text-lg max-w-[42ch] reveal" data-delay="1">Lips, shades, poker tables and attitude, sculpted in clay and painted by hand. No two come out the same.</p>
+            <ul class="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7">
+              <li class="reveal" data-delay="1">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 11V6a2 2 0 014 0v5M11 10V4a2 2 0 014 0v6M15 10V6a2 2 0 014 0v8a7 7 0 01-7 7h-1a7 7 0 01-6-3.4L3 14a2 2 0 013.4-2L7 13"/></svg></span>
+                <h4 class="font-bold mt-3">Sculpted by Hand</h4>
+                <p class="text-smoke text-[15px] mt-1">Shaped and detailed in clay, piece by piece.</p>
+              </li>
+              <li class="reveal" data-delay="2">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9L12 3z"/></svg></span>
+                <h4 class="font-bold mt-3">One of One</h4>
+                <p class="text-smoke text-[15px] mt-1">Every case comes out a little different.</p>
+              </li>
+              <li class="reveal" data-delay="2">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg></span>
+                <h4 class="font-bold mt-3">High-Gloss Finish</h4>
+                <p class="text-smoke text-[15px] mt-1">Sealed with a shiny coat that makes the colour pop.</p>
+              </li>
+              <li class="reveal" data-delay="3">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="14" rx="2"/><path d="M9 7V4h6v3M15 4h2v3"/></svg></span>
+                <h4 class="font-bold mt-3">Fits a Classic BIC</h4>
+                <p class="text-smoke text-[15px] mt-1">Made to slide over a standard BIC lighter.</p>
+              </li>
+            </ul>
+            <a href="#best-sellers" class="btn btn-primary mt-12 w-full sm:w-auto reveal">Shop Signature Cases <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <!-- ---- Initial cases (image right) ---- -->
+        <article id="initials" class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center mt-28 sm:mt-40 scroll-mt-24">
+          <a href="#best-sellers" class="lg:col-span-7 lg:order-2 block reveal clip" aria-label="Shop initial cases" data-cursor="Shop">
+            <div class="frame aspect-[4/5] rounded-3xl">
+              <div class="px" data-parallax><img src="assets/case-r-graffiti.jpg" alt="Black clay lighter case with a raised white R in a graffiti bathroom" loading="lazy" /></div>
+              <svg class="spin-badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badgePath2" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" /><text><textPath href="#badgePath2">YOUR LETTER ✦ YOUR COLOURS ✦ CUSTOM ✦ </textPath></text><path class="badge-flame" d="M52 66c0-10 6-17 16-20-1 10-6 17-16 20zm0 0l7-8"/></svg>
+            </div>
+          </a>
+          <div class="lg:col-span-5 lg:order-1 min-w-0">
+            <p class="eyebrow text-flame reveal">02 — Initial Cases</p>
+            <h3 class="display text-[clamp(2.25rem,11vw,3.75rem)] mt-4 reveal" data-delay="1">Initial cases</h3>
+            <p class="mt-5 text-smoke text-lg max-w-[42ch] reveal" data-delay="1">Your letter, raised big and bold on the front. The easiest answer to “who took my lighter?”</p>
+            <ul class="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7">
+              <li class="reveal" data-delay="1">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 20L12 4l6 16M8.5 14h7"/></svg></span>
+                <h4 class="font-bold mt-3">Your Initial</h4>
+                <p class="text-smoke text-[15px] mt-1">Any letter, raised in 3D on the front.</p>
+              </li>
+              <li class="reveal" data-delay="2">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.2"/><circle cx="14.5" cy="8.5" r="1.2"/><circle cx="16" cy="13" r="1.2"/><path d="M11 17a2 2 0 01-2-2"/></svg></span>
+                <h4 class="font-bold mt-3">Your Colours</h4>
+                <p class="text-smoke text-[15px] mt-1">Pick the colour of the case and the letter.</p>
+              </li>
+              <li class="reveal" data-delay="2">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>
+                <h4 class="font-bold mt-3">Made to Order</h4>
+                <p class="text-smoke text-[15px] mt-1">Sculpted for you once you place your order.</p>
+              </li>
+              <li class="reveal" data-delay="3">
+                <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M2 7h20v3H2zM12 7v13M12 7C10 3 6 3 6 6c0 1 2 1 6 1zm0 0c2-4 6-4 6-1 0 1-2 1-6 1z"/></svg></span>
+                <h4 class="font-bold mt-3">Made to Gift</h4>
+                <p class="text-smoke text-[15px] mt-1">A personal present that actually gets used.</p>
+              </li>
+            </ul>
+            <a href="#best-sellers" class="btn btn-primary mt-12 w-full sm:w-auto reveal">Shop Initial Cases <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KINETIC TYPE BAND — rows slide with scroll
+         ========================================================= -->
+    <section class="kinetic py-14 sm:py-20 border-t border-ash overflow-clip" aria-hidden="true">
+      <div class="k-row display" data-k="-1">
+        <span>Styled to slay</span><i>✦</i><span>Styled to slay</span><i>✦</i><span>Styled to slay</span><i>✦</i><span>Styled to slay</span><i>✦</i>
+      </div>
+      <div class="k-row k-outline display" data-k="1">
+        <span>Handmade clay</span><i>✦</i><span class="ar" lang="ar" dir="rtl">مين أخد القداحة؟</span><i>✦</i><span>One of one</span><i>✦</i><span>Custom initials</span><i>✦</i><span>Made with love</span><i>✦</i><span>Handmade clay</span><i>✦</i>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BEST SELLERS — product cards (edit the PRODUCTS array in the script)
+         ========================================================= -->
+    <section id="best-sellers" class="py-24 sm:py-32 bg-coal border-y border-ash scroll-mt-16">
+      <div class="mx-auto max-w-wrap px-4 sm:px-8">
+        <div class="flex items-end justify-between gap-6 mb-12">
+          <h2 class="display text-[clamp(2.2rem,5vw,4rem)] reveal">Best sellers</h2>
+          <a href="#best-sellers" class="hidden sm:inline-flex link-draw text-sm font-semibold reveal">Shop all products</a>
+        </div>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT / CUSTOM ORDERS BAND
+         ========================================================= -->
+    <section id="about" class="py-24 sm:py-32 scroll-mt-16">
+      <div class="mx-auto max-w-wrap px-4 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-6">
+          <p class="eyebrow text-flame reveal">About Slay Cla</p>
+          <h2 class="display text-[clamp(2.4rem,6vw,5rem)] mt-4 reveal" data-delay="1">Made with love</h2>
+          <p class="mt-6 text-smoke text-lg max-w-[48ch] reveal" data-delay="2">Every Slay Cla case starts on the work table as plain clay. It gets sculpted, painted and sealed by hand, then shot like the star it is. Got your own idea? We will make it in clay.</p>
+          <span id="custom" class="block scroll-mt-28" aria-hidden="true"></span>
+          <div class="mt-10 flex flex-col sm:flex-row gap-3 reveal scroll-mt-24" data-delay="3">
+            <a href="#contact" class="btn btn-light w-full sm:w-auto">Order a Custom Case <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="#contact" class="btn btn-ghost w-full sm:w-auto">Wholesale Enquiries</a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-2 gap-5">
+          <div class="frame zoom aspect-[3/4] rounded-3xl reveal"><img src="assets/model-sunglasses.jpg" alt="Model in sunglasses holding a purple Slay Cla case" class="object-[50%_35%]" loading="lazy" /></div>
+          <div class="frame zoom aspect-[3/4] rounded-3xl mt-12 reveal" data-delay="2"><img src="assets/model-bench.jpg" alt="Model leaning on a stone bench with a Slay Cla case" class="object-[50%_45%]" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer id="contact" class="border-t border-ash pt-20 pb-10 scroll-mt-16">
+    <div class="mx-auto max-w-wrap px-4 sm:px-8">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5 min-w-0">
+          <a href="#top" class="logo logo-lg" aria-label="Slay Cla home"><span class="logo-slay">Slay</span><span class="logo-cla">CLA</span></a>
+          <p class="mt-5 text-smoke max-w-[36ch]">Handmade clay lighter cases. Made with love, styled to slay.</p>
+          <ul class="mt-8 flex gap-3" aria-label="Social media">
+            <li><a href="https://www.instagram.com/slayclaclay/" target="_blank" rel="noopener" class="social" aria-label="Slay Cla on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+          </ul>
+        </div>
+        <nav class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8" aria-label="Footer">
+          <div>
+            <p class="eyebrow text-smoke mb-4">Shop</p>
+            <ul class="space-y-1">
+              <li><a class="foot-link" href="#signature">Signature Cases</a></li>
+              <li><a class="foot-link" href="#initials">Initial Cases</a></li>
+              <li><a class="foot-link" href="#custom">Custom Orders</a></li>
+              <li><a class="foot-link" href="#best-sellers">Shop All</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="eyebrow text-smoke mb-4">Company</p>
+            <ul class="space-y-1">
+              <li><a class="foot-link" href="#about">About</a></li>
+              <li><a class="foot-link" href="https://www.instagram.com/slayclaclay/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a class="foot-link" href="#blog">Blog</a></li>
+              <li><a class="foot-link" href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="eyebrow text-smoke mb-4">Help</p>
+            <ul class="space-y-1">
+              <li><a class="foot-link" href="#faq">FAQ</a></li>
+              <li><a class="foot-link" href="#shipping">Shipping</a></li>
+              <li><a class="foot-link" href="#wholesale">Wholesale</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="mt-16 pt-8 border-t border-ash flex flex-col sm:flex-row justify-between gap-4 text-sm text-smoke">
+        <p>© <span id="year"></span> Slay Cla. All rights reserved.</p>
+        <p>For adult use only. Please smoke responsibly.</p>
+      </div>
+      <div class="footer-mark display" aria-hidden="true" data-split-chars>SLAY</div>
+    </div>
+  </footer>
+
+  <style>
+    .feature-icon { display:inline-flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:12px; background:#151515; border:1px solid #232323; color:#ff5a1f; }
+    .feature-icon svg { width:22px; height:22px; }
+    .social { display:inline-flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:999px; border:1px solid #2a2a2a; color:#f2f0eb; transition: border-color .25s, background-color .25s, color .25s, transform .2s var(--ease-out); }
+    .social:hover { background:#f2f0eb; color:#0a0a0a; border-color:#f2f0eb; transform: translateY(-2px); }
+    .social svg { width:18px; height:18px; }
+    .foot-link { display:inline-flex; align-items:center; min-height:40px; color:#f2f0eb; opacity:.85; transition: opacity .2s, color .2s; }
+    .foot-link:hover { opacity:1; color:#ff5a1f; }
+  </style>
+
+  <!-- =========================================================
+       CART DRAWER
+       ========================================================= -->
+  <div id="cartOverlay" class="overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]" data-close-cart aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer fixed top-0 right-0 z-50 h-full w-full sm:w-[440px] bg-coal border-l border-ash flex flex-col" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="flex items-center justify-between px-6 h-[72px] border-b border-ash">
+      <h2 id="cartTitle" class="text-lg font-bold">Your cart</h2>
+      <button type="button" data-close-cart class="w-11 h-11 inline-flex items-center justify-center rounded-full border border-ash hover:border-bone transition-colors" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="cartBody" class="flex-1 overflow-y-auto px-6"></div>
+
+    <div class="border-t border-ash px-6 py-6 space-y-4">
+      <div class="flex justify-between text-lg">
+        <span>Subtotal</span><span id="cartSubtotal" class="font-bold">$0.00</span>
+      </div>
+      <p class="text-sm text-smoke">Taxes and shipping calculated at checkout.</p>
+      <button type="button" id="checkoutBtn" class="btn btn-primary w-full" disabled>Check Out</button>
+      <button type="button" id="viewCartBtn" class="btn btn-ghost w-full" disabled>View Cart</button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       PERK MODAL — 3 steps
+       ========================================================= -->
+  <div id="perkModal" class="overlay fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" aria-hidden="true">
+    <div class="modal-box relative w-full max-w-[560px] max-h-[calc(100svh-32px)] overflow-y-auto bg-coal border border-ash rounded-3xl p-6 sm:p-10" role="dialog" aria-modal="true" aria-labelledby="perkTitle1">
+      <button type="button" data-close-perk class="absolute top-4 right-4 w-11 h-11 inline-flex items-center justify-center rounded-full border border-ash hover:border-bone transition-colors" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <!-- Progress -->
+      <div class="flex gap-2 mb-8 pr-14" aria-hidden="true">
+        <span class="progress-seg h-1 flex-1 rounded-full bg-ash"><span class="block h-full rounded-full bg-flame w-0 transition-all duration-500"></span></span>
+        <span class="progress-seg h-1 flex-1 rounded-full bg-ash"><span class="block h-full rounded-full bg-flame w-0 transition-all duration-500"></span></span>
+        <span class="progress-seg h-1 flex-1 rounded-full bg-ash"><span class="block h-full rounded-full bg-flame w-0 transition-all duration-500"></span></span>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="step is-active" data-step="1">
+        <p class="eyebrow text-flame">Unlock your perk · Step 1 of 3</p>
+        <h2 id="perkTitle1" class="display text-3xl sm:text-4xl mt-3">First, please tell us who you are</h2>
+        <fieldset class="mt-8 grid gap-3">
+          <legend class="sr-only">I am a</legend>
+          <label class="tile cursor-pointer flex items-center gap-4 border-[1.5px] border-ash rounded-2xl p-4 sm:p-5">
+            <input type="radio" name="who" value="consumer" class="sr-only" />
+            <span class="w-11 h-11 rounded-xl bg-ink border border-ash inline-flex items-center justify-center text-flame"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+            <span class="flex-1"><span class="block font-bold">Consumer</span><span class="block text-sm text-smoke">Shopping for myself</span></span>
+            <span class="check w-6 h-6 rounded-full bg-flame text-ink inline-flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          </label>
+          <label class="tile cursor-pointer flex items-center gap-4 border-[1.5px] border-ash rounded-2xl p-4 sm:p-5">
+            <input type="radio" name="who" value="retailer" class="sr-only" />
+            <span class="w-11 h-11 rounded-xl bg-ink border border-ash inline-flex items-center justify-center text-flame"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0V9zM5 13v7h14v-7"/></svg></span>
+            <span class="flex-1"><span class="block font-bold">Retailer / Shop</span><span class="block text-sm text-smoke">I run a store</span></span>
+            <span class="check w-6 h-6 rounded-full bg-flame text-ink inline-flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          </label>
+          <label class="tile cursor-pointer flex items-center gap-4 border-[1.5px] border-ash rounded-2xl p-4 sm:p-5">
+            <input type="radio" name="who" value="wholesaler" class="sr-only" />
+            <span class="w-11 h-11 rounded-xl bg-ink border border-ash inline-flex items-center justify-center text-flame"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7h12v10H2zM14 10h4l4 4v3h-8M6 20a2 2 0 100-4 2 2 0 000 4zM18 20a2 2 0 100-4 2 2 0 000 4z"/></svg></span>
+            <span class="flex-1"><span class="block font-bold">Wholesaler / Distributor</span><span class="block text-sm text-smoke">I buy in bulk</span></span>
+            <span class="check w-6 h-6 rounded-full bg-flame text-ink inline-flex items-center justify-center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          </label>
+        </fieldset>
+        <button type="button" id="step1Next" class="btn btn-primary w-full mt-8" disabled>Next <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+
+      <!-- Step 2 -->
+      <form class="step" data-step="2" id="perkForm" novalidate>
+        <p class="eyebrow text-flame">Unlock your perk · Step 2 of 3</p>
+        <h2 id="perkTitle2" class="display text-3xl sm:text-4xl mt-3">Where do we send it?</h2>
+        <div class="mt-8 grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fFirst" class="block text-sm font-semibold mb-2">First name</label>
+            <input id="fFirst" name="first" class="field" autocomplete="given-name" required />
+            <p class="err text-[13px] text-[#ff6b6b] mt-1.5 hidden"></p>
+          </div>
+          <div>
+            <label for="fLast" class="block text-sm font-semibold mb-2">Last name</label>
+            <input id="fLast" name="last" class="field" autocomplete="family-name" required />
+            <p class="err text-[13px] text-[#ff6b6b] mt-1.5 hidden"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="fEmail" class="block text-sm font-semibold mb-2">Email</label>
+            <input id="fEmail" name="email" type="email" class="field" autocomplete="email" required />
+            <p class="err text-[13px] text-[#ff6b6b] mt-1.5 hidden"></p>
+          </div>
+          <div>
+            <label for="fPhone" class="block text-sm font-semibold mb-2">Phone</label>
+            <input id="fPhone" name="phone" type="tel" class="field" autocomplete="tel" required />
+            <p class="err text-[13px] text-[#ff6b6b] mt-1.5 hidden"></p>
+          </div>
+          <div>
+            <label for="fCountry" class="block text-sm font-semibold mb-2">Country</label>
+            <select id="fCountry" name="country" class="field" autocomplete="country-name" required>
+              <option value="">Select…</option>
+              <option>United States</option><option>Canada</option><option>United Kingdom</option>
+              <option>Germany</option><option>France</option><option>Spain</option><option>Netherlands</option>
+              <option>Italy</option><option>Australia</option><option>Lebanon</option><option>United Arab Emirates</option><option>Other</option>
+            </select>
+            <p class="err text-[13px] text-[#ff6b6b] mt-1.5 hidden"></p>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3">
+          <button type="button" id="step2Back" class="btn btn-ghost w-full sm:w-auto">Back</button>
+          <button type="submit" class="btn btn-primary w-full sm:flex-1">Unlock 15% Off <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="mt-4 text-xs text-smoke">By signing up you agree to receive marketing emails. Unsubscribe any time.</p>
+      </form>
+
+      <!-- Step 3 -->
+      <div class="step text-center" data-step="3">
+        <div class="mx-auto w-16 h-16 rounded-full bg-flame/15 text-flame inline-flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+        </div>
+        <h2 id="perkTitle3" class="display text-4xl sm:text-5xl mt-6">Thank you!</h2>
+        <p class="mt-3 text-smoke">Here's 15% off your first order. Use it at checkout.</p>
+        <!-- Discount code: change PERK_CODE in the script -->
+        <div class="mt-8 flex items-stretch rounded-2xl border-[1.5px] border-dashed border-flame/70 overflow-hidden">
+          <span id="perkCode" class="flex-1 font-mono text-2xl sm:text-3xl tracking-[.2em] py-4 text-flame"></span>
+          <button type="button" id="copyCode" class="px-5 border-l border-flame/40 text-sm font-semibold hover:bg-flame hover:text-ink transition-colors min-w-[96px]">Copy</button>
+        </div>
+        <button type="button" id="startShopping" class="btn btn-primary w-full mt-8">Start Shopping <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING CHAT
+       ========================================================= -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div id="chatPanel" class="chat-panel w-[min(340px,calc(100vw-40px))] bg-coal border border-ash rounded-3xl shadow-2xl overflow-hidden" role="dialog" aria-labelledby="chatTitle" aria-hidden="true">
+      <div class="bg-flame text-ink px-5 py-4">
+        <p id="chatTitle" class="font-bold">Chat with Slay Cla</p>
+        <p class="text-sm opacity-80">We usually reply within a few hours.</p>
+      </div>
+      <div class="p-5 space-y-3 text-sm">
+        <p class="bg-ash rounded-2xl rounded-tl-md px-4 py-3 max-w-[85%]">Hey! Looking for a case, a custom initial or a wholesale order?</p>
+        <!-- Wire this form to your chat / helpdesk provider -->
+        <form id="chatForm" class="flex gap-2 pt-2">
+          <label for="chatInput" class="sr-only">Message</label>
+          <input id="chatInput" class="field !min-h-[44px] !rounded-full text-sm" placeholder="Type a message…" />
+          <button class="w-11 h-11 shrink-0 rounded-full bg-flame text-ink inline-flex items-center justify-center hover:bg-flameHi transition-colors" aria-label="Send message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+    <button type="button" id="chatBtn" class="chat-btn w-14 h-14 rounded-full bg-flame text-ink shadow-[0_10px_30px_rgba(255,90,31,.35)] inline-flex items-center justify-center hover:bg-flameHi" aria-controls="chatPanel" aria-expanded="false" aria-label="Open chat">
+      <svg id="chatIconOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg>
+      <svg id="chatIconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 z-[70] bg-bone text-ink px-5 py-3 rounded-full text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 translate-y-3" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ---------------- Config: edit these ---------------- */
+    const PERK_CODE = 'SLAY15';
+    const SHOW_PERK_DELAY_MS = 3200; // after the preloader and hero entrance
+    // SAMPLE names and prices — replace with your real catalogue before launch.
+    const PRODUCTS = [
+      { id: 'smoking-lips', name: 'Smoking Lips',     cat: 'Signature Cases', price: 22.00, img: 'assets/case-face-ashtray.jpg' },
+      { id: 'initial-r',    name: 'Initial Case — R', cat: 'Initial Cases',   price: 20.00, img: 'assets/case-r-graffiti.jpg' },
+      { id: 'initial-e',    name: 'Initial Case — E', cat: 'Initial Cases',   price: 20.00, img: 'assets/case-e-fire.jpg' },
+      { id: 'lucky-table',  name: 'Lucky Table',      cat: 'Signature Cases', price: 25.00, img: 'assets/case-poker-workbench.jpg' },
+    ];
+
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const money = n => '$' + n.toFixed(2);
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const store = {
+      get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    };
+    $('#year').textContent = new Date().getFullYear();
+
+    /* ---------------- Toast ---------------- */
+    let toastT;
+    function toast(msg) {
+      const t = $('#toast'); t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3'), 2200);
+    }
+
+    /* ---------------- Overlay helper (focus + Esc + scroll lock) ---------------- */
+    const openLayers = [];
+    function openLayer(el, { focus, onClose } = {}) {
+      el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false');
+      openLayers.push({ el, onClose, returnTo: document.activeElement });
+      document.documentElement.style.overflow = 'hidden';
+      setTimeout(() => (focus || el.querySelector('button, a, input'))?.focus(), 60);
+    }
+    function closeLayer(el) {
+      const i = openLayers.findIndex(l => l.el === el);
+      if (i < 0) return;
+      const [layer] = openLayers.splice(i, 1);
+      el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true');
+      layer.onClose?.();
+      if (!openLayers.length) document.documentElement.style.overflow = '';
+      layer.returnTo?.focus?.();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && openLayers.length) { const top = openLayers.at(-1); top.closer ? top.closer() : closeLayer(top.el); }
+      if (e.key === 'Tab' && openLayers.length) {
+        // simple focus trap inside the top layer
+        const root = openLayers.at(-1).el;
+        const f = $$('a[href], button:not([disabled]), input:not(.sr-only), select, input[type=radio]', root).filter(n => n.offsetParent !== null || n.type === 'radio');
+        if (!f.length) return;
+        const first = f[0], last = f.at(-1);
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* ---------------- Sticky nav state ---------------- */
+    const nav = $('#nav');
+    const onScrollNav = () => nav.classList.toggle('is-scrolled', scrollY > 10);
+    addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
+
+    /* ---------------- Megamenu ---------------- */
+    const shopItem = $('#shopItem'), shopBtn = $('#shopBtn'), mega = $('#megaMenu');
+    let megaT;
+    const setMega = open => { mega.classList.toggle('is-open', open); shopBtn.setAttribute('aria-expanded', open); };
+    [shopItem, mega].forEach(el => {
+      el.addEventListener('mouseenter', () => { clearTimeout(megaT); setMega(true); });
+      el.addEventListener('mouseleave', () => { megaT = setTimeout(() => setMega(false), 160); });
+    });
+    shopBtn.addEventListener('click', () => setMega(!mega.classList.contains('is-open')));
+    mega.addEventListener('click', e => { if (e.target.closest('a')) setMega(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && mega.classList.contains('is-open')) { setMega(false); shopBtn.focus(); } });
+    document.addEventListener('click', e => { if (!e.target.closest('#shopItem, #megaMenu')) setMega(false); });
+
+    /* ---------------- Mobile menu ---------------- */
+    const mobileMenu = $('#mobileMenu'), menuBtn = $('#menuBtn');
+    menuBtn.addEventListener('click', () => { openLayer(mobileMenu, { onClose: () => menuBtn.setAttribute('aria-expanded', 'false') }); menuBtn.setAttribute('aria-expanded', 'true'); });
+    $$('[data-close-menu]').forEach(b => b.addEventListener('click', () => closeLayer(mobileMenu)));
+
+    /* ---------------- Cart ---------------- */
+    let cart = store.get('slaycla-cart', []); // [{id, qty}]
+    const cartDrawer = $('#cartDrawer'), cartOverlay = $('#cartOverlay'), cartBtn = $('#cartBtn');
+    const find = id => PRODUCTS.find(p => p.id === id);
+
+    function renderCart() {
+      cart = cart.filter(i => find(i.id) && i.qty > 0);
+      store.set('slaycla-cart', cart);
+      const count = cart.reduce((n, i) => n + i.qty, 0);
+      const subtotal = cart.reduce((n, i) => n + i.qty * find(i.id).price, 0);
+      $('#cartCount').textContent = count;
+      $('#cartSubtotal').textContent = money(subtotal);
+      $('#checkoutBtn').disabled = $('#viewCartBtn').disabled = count === 0;
+
+      const body = $('#cartBody');
+      if (!count) {
+        body.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-16 h-16 rounded-full bg-ash inline-flex items-center justify-center text-smoke">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+            </div>
+            <p class="mt-6 text-2xl font-bold">Your cart is empty</p>
+            <p class="mt-2 text-smoke">Your next case is one click away.</p>
+            <a href="#best-sellers" data-close-cart class="btn btn-light mt-8">Continue Shopping</a>
+          </div>`;
+      } else {
+        body.innerHTML = '<ul class="divide-y divide-ash">' + cart.map(i => {
+          const p = find(i.id);
+          return `<li class="py-5 flex gap-4">
+            <div class="frame w-20 h-24 rounded-xl shrink-0"><img src="${p.img}" alt="${p.name}" /></div>
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold leading-snug">${p.name}</p>
+              <p class="text-sm text-smoke mt-0.5">${p.cat}</p>
+              <div class="mt-3 flex items-center justify-between">
+                <div class="inline-flex items-center rounded-full border border-ash">
+                  <button type="button" class="w-10 h-10 hover:text-flame" data-qty="-1" data-id="${p.id}" aria-label="Decrease quantity of ${p.name}">−</button>
+                  <span class="w-6 text-center text-sm" aria-live="polite">${i.qty}</span>
+                  <button type="button" class="w-10 h-10 hover:text-flame" data-qty="1" data-id="${p.id}" aria-label="Increase quantity of ${p.name}">+</button>
+                </div>
+                <span class="font-semibold">${money(p.price * i.qty)}</span>
+              </div>
+            </div>
+          </li>`;
+        }).join('') + '</ul>';
+      }
+      $$('[data-close-cart]', body).forEach(b => b.addEventListener('click', closeCart));
+    }
+    function addToCart(id) {
+      const line = cart.find(i => i.id === id);
+      line ? line.qty++ : cart.push({ id, qty: 1 });
+      renderCart(); openCart();
+    }
+    function openCart() {
+      if (cartDrawer.classList.contains('is-open')) return;
+      cartOverlay.classList.add('is-open');
+      openLayer(cartDrawer, { onClose: () => { cartOverlay.classList.remove('is-open'); cartBtn.setAttribute('aria-expanded', 'false'); } });
+      cartBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeCart() { closeLayer(cartDrawer); }
+    cartBtn.addEventListener('click', openCart);
+    $$('[data-close-cart]').forEach(b => b.addEventListener('click', closeCart));
+    $('#cartBody').addEventListener('click', e => {
+      const b = e.target.closest('[data-qty]'); if (!b) return;
+      const { id, qty } = b.dataset;
+      const line = cart.find(i => i.id === id); line.qty += +qty; renderCart();
+      // keep keyboard focus on the same control after re-render
+      ($(`[data-qty="${qty}"][data-id="${id}"]`, cartDrawer) || $('[data-close-cart]', cartDrawer))?.focus();
+    });
+    $('#checkoutBtn').addEventListener('click', () => toast('Connect your checkout (e.g. Shopify) here'));
+    $('#viewCartBtn').addEventListener('click', () => toast('Link this to your cart page'));
+
+    /* ---------------- Product grid ---------------- */
+    $('#productGrid').innerHTML = PRODUCTS.map((p, i) => `
+      <article class="card group bg-ink border border-ash rounded-3xl p-3 flex flex-col reveal" data-delay="${i % 4}">
+        <div class="frame zoom aspect-[4/5] rounded-2xl"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+        <div class="px-2 pt-4 pb-2 flex-1 flex flex-col">
+          <p class="eyebrow text-smoke !text-[11px]">${p.cat}</p>
+          <h3 class="font-bold mt-1.5 leading-snug">${p.name}</h3>
+          <div class="mt-auto pt-5 flex items-center justify-between gap-3">
+            <span class="text-lg font-semibold">${money(p.price)}</span>
+            <button type="button" class="btn btn-ghost !min-h-[44px] !px-4 !text-[12px] hover:!bg-flame hover:!text-ink hover:!border-flame" data-add="${p.id}" aria-label="Add ${p.name} to cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>`).join('');
+    $('#productGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-add]'); if (!b) return;
+      (window.slayFly ? window.slayFly(b) : Promise.resolve()).then(() => addToCart(b.dataset.add));
+    });
+    renderCart();
+
+    /* ---------------- Perk modal ---------------- */
+    const perk = $('#perkModal');
+    let step = 1;
+    $('#perkCode').textContent = PERK_CODE;
+
+    function goStep(n) {
+      const back = n < step; step = n;
+      $$('.step', perk).forEach(s => {
+        const on = +s.dataset.step === n;
+        s.classList.toggle('is-active', on);
+        s.classList.toggle('is-back', on && back);
+      });
+      $$('.progress-seg > span', perk).forEach((bar, i) => bar.style.width = i < n ? '100%' : '0');
+      $('[role="dialog"]', perk).setAttribute('aria-labelledby', `perkTitle${n}`);
+      const firstInput = $(`.step[data-step="${n}"] input:not(.sr-only), .step[data-step="${n}"] button`, perk);
+      setTimeout(() => firstInput?.focus(), 50);
+    }
+    function openPerk() {
+      goStep(step === 3 ? 3 : 1);
+      openLayer(perk, { focus: $('[data-close-perk]', perk) });
+      $$('.progress-seg > span', perk).forEach((bar, i) => bar.style.width = i < step ? '100%' : '0');
+    }
+    const closePerk = () => closeLayer(perk);
+
+    $$('[data-open-perk]').forEach(b => b.addEventListener('click', openPerk));
+    $$('[data-close-perk]').forEach(b => b.addEventListener('click', closePerk));
+    perk.addEventListener('click', e => { if (e.target === perk) closePerk(); });
+
+    // Step 1
+    $$('input[name="who"]', perk).forEach(r => r.addEventListener('change', () => $('#step1Next').disabled = false));
+    $('#step1Next').addEventListener('click', () => goStep(2));
+
+    // Step 2 — validation with an error under each field
+    const form = $('#perkForm');
+    const rules = {
+      first:   v => v.trim() ? '' : 'Enter your first name',
+      last:    v => v.trim() ? '' : 'Enter your last name',
+      email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email address',
+      phone:   v => v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a valid phone number',
+      country: v => v ? '' : 'Select your country',
+    };
+    function validate(field) {
+      const msg = rules[field.name](field.value);
+      const err = field.parentElement.querySelector('.err');
+      field.setAttribute('aria-invalid', !!msg);
+      err.textContent = msg; err.classList.toggle('hidden', !msg);
+      return !msg;
+    }
+    $$('.field', form).forEach(f => f.addEventListener('blur', () => f.value && validate(f)));
+    $$('.field', form).forEach(f => f.addEventListener('input', () => f.getAttribute('aria-invalid') === 'true' && validate(f)));
+    $('#step2Back').addEventListener('click', () => goStep(1));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const fields = $$('.field', form);
+      const ok = fields.map(validate).every(Boolean);
+      if (!ok) { fields.find(f => f.getAttribute('aria-invalid') === 'true')?.focus(); return; }
+      const payload = Object.fromEntries(new FormData(form));
+      payload.type = $('input[name="who"]:checked', perk)?.value;
+      // TODO: POST payload to your email / CRM provider (Klaviyo, Shopify customer API, etc.)
+      console.info('Perk sign-up', payload);
+      store.set('slaycla-perk', true);
+      goStep(3);
+    });
+
+    // Step 3
+    $('#copyCode').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(PERK_CODE); $('#copyCode').textContent = 'Copied'; }
+      catch { $('#copyCode').textContent = 'Select it'; }
+      setTimeout(() => $('#copyCode').textContent = 'Copy', 1800);
+    });
+    $('#startShopping').addEventListener('click', () => { closePerk(); document.getElementById('best-sellers').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+    // Show on load
+    setTimeout(() => { if (!openLayers.length) openPerk(); }, SHOW_PERK_DELAY_MS);
+
+    /* ---------------- Chat widget ---------------- */
+    const chatBtn = $('#chatBtn'), chatPanel = $('#chatPanel');
+    function setChat(open) {
+      chatPanel.classList.toggle('is-open', open);
+      chatPanel.setAttribute('aria-hidden', !open);
+      chatBtn.setAttribute('aria-expanded', open);
+      chatBtn.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+      $('#chatIconOpen').classList.toggle('hidden', open);
+      $('#chatIconClose').classList.toggle('hidden', !open);
+      if (open) setTimeout(() => $('#chatInput').focus(), 80);
+    }
+    chatBtn.addEventListener('click', () => setChat(!chatPanel.classList.contains('is-open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && chatPanel.classList.contains('is-open') && !openLayers.length) { setChat(false); chatBtn.focus(); } });
+    $('#chatForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = $('#chatInput'); const v = input.value.trim(); if (!v) return;
+      const bubble = document.createElement('p');
+      bubble.className = 'bg-flame text-ink rounded-2xl rounded-tr-md px-4 py-3 max-w-[85%] ml-auto';
+      bubble.textContent = v;
+      e.target.before(bubble); input.value = '';
+    });
+
+    /* ---------------- Scroll reveal ---------------- */
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      $$('.reveal').forEach(el => el.classList.add('is-in'));
+    } else {
+      const io = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+      $$('.reveal').forEach(el => io.observe(el));
+    }
+
+    /* ---------------- Subtle parallax on showcase images ---------------- */
+    const pxEls = $$('[data-parallax]');
+    if (!reduceMotion && pxEls.length) {
+      let ticking = false;
+      const update = () => {
+        const vh = innerHeight;
+        pxEls.forEach(el => {
+          const r = el.parentElement.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > vh) return;
+          const p = (r.top + r.height / 2 - vh / 2) / vh; // -1..1
+          el.style.transform = `translate3d(0, ${(p * -6).toFixed(2)}%, 0)`;
+        });
+        ticking = false;
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    }
+  })();
+  </script>
+
+  <!-- =========================================================
+       MOTION LAYER — everything below is decorative motion.
+       All of it is skipped for visitors who prefer reduced motion.
+       ========================================================= -->
+  <style>
+    /* Preloader */
+    #loader { position:fixed; inset:0; z-index:100; background:#0a0a0a; color:#f2f0eb; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+              clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.76,0,.24,1); animation: loaderFailsafe .01s 3.5s forwards; }
+    #loader.is-done { clip-path: inset(0 0 100% 0); }
+    @keyframes loaderFailsafe { to { visibility:hidden; } }
+    #loader .l-word { overflow:hidden; font-size: clamp(3rem, 9vw, 6rem); line-height:1; padding-bottom:.06em; }
+    #loader .l-word span { display:inline-block; transform: translateY(110%); animation: lUp .8s cubic-bezier(.22,1,.36,1) forwards; }
+    #loader .l-word span:nth-child(2){animation-delay:.06s} #loader .l-word span:nth-child(3){animation-delay:.12s}
+    #loader .l-word span:nth-child(4){animation-delay:.18s} #loader .l-word span:nth-child(5){animation-delay:.24s}
+    @keyframes lUp { to { transform:none; } }
+    #loader .l-bar { width:180px; height:2px; background:#1c1c1c; overflow:hidden; }
+    #loader .l-bar i { display:block; height:100%; background:#ff5a1f; transform-origin:left; transform:scaleX(0); animation: lBar 1.2s .15s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes lBar { to { transform:scaleX(1); } }
+    body.is-loading .enter { animation-play-state: paused; }
+
+    /* Scroll progress */
+    #progress { position:fixed; top:0; left:0; right:0; height:2px; background:#ff5a1f; transform-origin:left; transform:scaleX(0); z-index:45; pointer-events:none; }
+
+    /* Nav hides on scroll down, returns on scroll up */
+    .nav { transition: background-color .3s, border-color .3s, transform .5s cubic-bezier(.22,1,.36,1); }
+    .nav.is-hidden { transform: translateY(-100%); }
+
+    /* Split-text headings */
+    .split .w { display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.1em; margin-bottom:-.1em; }
+    .split .wi, .split .c { display:inline-block; transform: translateY(110%) rotate(6deg); transform-origin: left bottom;
+                            transition: transform 1.1s cubic-bezier(.22,1,.36,1), color .3s; transition-delay: calc(var(--i) * 45ms); }
+    .split.is-in .wi, .split.is-in .c { transform:none; }
+    .split.settled .c { transition-delay:0s; transition-duration:.45s; }
+    .split.settled .c:hover { transform: translateY(-7%); color:#ff5a1f; }
+
+    /* Hero: slow Ken Burns, cursor-tracked glow */
+    .hero-media { animation: kenburns 20s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+    @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.16) translate(-1.5%, -1%); } }
+    #heroGlow { background: radial-gradient(700px circle at var(--gx, 70%) var(--gy, 30%), rgba(255,90,31,.24), transparent 60%); }
+    #embers { mix-blend-mode: screen; }
+
+    /* Image clip reveal */
+    .reveal.clip { opacity:1; transform:none; clip-path: inset(16% 12% 16% 12% round 28px); transition: clip-path 1.5s cubic-bezier(.22,1,.36,1); }
+    .reveal.clip.is-in { clip-path: inset(0 0 0 0 round 24px); }
+    .reveal.clip img { transform: scale(1.3); transition: transform 1.8s cubic-bezier(.22,1,.36,1); }
+    .reveal.clip.is-in img { transform: scale(1); }
+    .reveal.clip.is-in:hover img { transform: scale(1.05); transition-duration: .9s; }
+
+    /* Spinning badge on showcase images */
+    .spin-badge { position:absolute; right:5%; bottom:6%; width: clamp(92px, 12vw, 132px); height:auto; z-index:2; pointer-events:none; }
+    .spin-badge circle { fill:#ff5a1f; }
+    .spin-badge text { font: 700 9.4px "JetBrains Mono", monospace; letter-spacing:.14em; fill:#0a0a0a; }
+    .spin-badge text { transform-box: view-box; transform-origin: 60px 60px; animation: spin 14s linear infinite; }
+    .spin-badge .badge-flame { fill:none; stroke:#0a0a0a; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transform-box: view-box; transform-origin: 60px 64px; animation: flicker 1.6s ease-in-out infinite; }
+    a:hover .spin-badge text { animation-duration: 5s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes flicker { 0%,100% { transform: scale(1); } 30% { transform: scale(1.08,.94); } 60% { transform: scale(.95,1.06); } }
+
+    /* Feature icons draw themselves in, then flip to orange on hover */
+    html.motion .feature-icon svg * { stroke-dasharray:1; stroke-dashoffset:1; transition: stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1) .35s; }
+    html.motion li.is-in .feature-icon svg * { stroke-dashoffset:0; }
+    .feature-icon { transition: transform .4s cubic-bezier(.34,1.56,.64,1), background-color .3s, color .3s, box-shadow .3s, border-color .3s; }
+    li:hover > .feature-icon { transform: translateY(-4px) rotate(-8deg); background:#ff5a1f; color:#0a0a0a; border-color:#ff5a1f; box-shadow: 0 12px 30px rgba(255,90,31,.35); }
+
+    /* Feature rows: icon beside the heading, not stacked above it */
+    li:has(> .feature-icon) { display:grid; grid-template-columns: 44px 1fr; column-gap: 16px; align-items:start; align-content:start; }
+    li:has(> .feature-icon) > .feature-icon { grid-row: span 2; }
+    li:has(> .feature-icon) > h4 { margin-top: 0; padding-top: 2px; align-self: start; }
+    li:has(> .feature-icon) > p { grid-column: 2; }
+
+    /* Kinetic type band */
+    .k-row { display:flex; gap: .35em; white-space:nowrap; font-size: clamp(2.8rem, 9vw, 8.5rem); width:max-content; will-change: transform; }
+    .k-row + .k-row { margin-top: .1em; }
+    .k-row i { font-style:normal; color:#ff5a1f; font-size:.5em; align-self:center; }
+    .k-outline span { color:transparent; -webkit-text-stroke: 1.5px #5a5a5a; transition: color .3s, -webkit-text-stroke-color .3s; }
+    .k-outline span:hover { color:#ff5a1f; -webkit-text-stroke-color:#ff5a1f; }
+
+    /* Product card spotlight border + glow */
+    .card { position:relative; isolation:isolate; }
+    .card::before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; pointer-events:none;
+                    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,90,31,.95), transparent 45%);
+                    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+                    opacity:0; transition: opacity .35s; }
+    .card::after { content:""; position:absolute; inset:0; border-radius:inherit; z-index:-1; pointer-events:none;
+                   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,90,31,.10), transparent 50%); opacity:0; transition: opacity .35s; }
+    .card:hover::before, .card:hover::after { opacity:1; }
+
+    /* Magnetic elements use the separate translate property so hover transforms still work */
+    .btn, .chat-btn, #cartBtn { transition: background-color .25s, color .25s, transform .2s cubic-bezier(.22,1,.36,1), border-color .25s, translate .45s cubic-bezier(.22,1,.36,1); }
+
+    /* Custom cursor (fine pointers only) */
+    #cursor, #cursorDot { position:fixed; left:0; top:0; z-index:90; pointer-events:none; border-radius:999px; opacity:0; transition: opacity .3s; }
+    #cursor { width:40px; height:40px; margin:-20px 0 0 -20px; border:1.5px solid rgba(242,240,235,.55);
+              display:flex; align-items:center; justify-content:center; font: 700 11px "JetBrains Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:#0a0a0a;
+              transition: opacity .3s, width .35s cubic-bezier(.22,1,.36,1), height .35s cubic-bezier(.22,1,.36,1), margin .35s cubic-bezier(.22,1,.36,1), background-color .3s, border-color .3s; }
+    #cursorDot { width:6px; height:6px; margin:-3px 0 0 -3px; background:#ff5a1f; }
+    body.cursor-on #cursor, body.cursor-on #cursorDot { opacity:1; }
+    #cursor.is-link { width:64px; height:64px; margin:-32px 0 0 -32px; border-color:#ff5a1f; background: rgba(255,90,31,.12); }
+    #cursor.is-label { width:96px; height:96px; margin:-48px 0 0 -48px; background:#ff5a1f; border-color:#ff5a1f; }
+    #cursor span { opacity:0; transition: opacity .2s; } #cursor.is-label span { opacity:1; }
+    #cursor.is-down { width:28px; height:28px; margin:-14px 0 0 -14px; }
+
+    /* Chat button idle ring */
+    .chat-btn { position:relative; }
+    .chat-btn::after { content:""; position:absolute; inset:0; border-radius:inherit; border:2px solid #ff5a1f; pointer-events:none; animation: ring 2.6s cubic-bezier(.22,1,.36,1) infinite; }
+    .chat-btn[aria-expanded="true"]::after { animation:none; opacity:0; }
+    @keyframes ring { from { transform:scale(1); opacity:.75; } to { transform:scale(1.8); opacity:0; } }
+
+    /* Cart feedback */
+    @keyframes bump { 0% { transform:scale(1); } 35% { transform:scale(1.6); } 100% { transform:scale(1); } }
+    .bump { animation: bump .5s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes nudge { 0%,100% { rotate:0deg; } 25% { rotate:-8deg; } 75% { rotate:6deg; } }
+    .nudge { animation: nudge .45s ease-in-out; }
+
+    /* Modal tile press ripple */
+    .tile { position:relative; overflow:hidden; }
+    .tile .ripple { position:absolute; border-radius:999px; background: rgba(255,90,31,.35); transform: scale(0); animation: ripple .7s cubic-bezier(.22,1,.36,1) forwards; pointer-events:none; }
+    @keyframes ripple { to { transform: scale(1); opacity:0; } }
+
+    /* Footer giant wordmark */
+    .footer-mark { margin-top: 3rem; font-size: clamp(5rem, 21vw, 19rem); line-height:.8; text-align:center; color:transparent; -webkit-text-stroke: 1.5px #2e2e2e; user-select:none; }
+    .footer-mark .c { transition: transform 1.2s cubic-bezier(.22,1,.36,1), color .4s, -webkit-text-stroke-color .4s; }
+    .footer-mark.settled .c:hover { color:#ff5a1f; -webkit-text-stroke-color:#ff5a1f; transform: translateY(-6%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      #loader { display:none; }
+      .hero-media, .spin-badge *, .chat-btn::after { animation:none !important; }
+      .reveal.clip { clip-path:none; } .reveal.clip img { transform:none; }
+    }
+  </style>
+
+  <script>
+  (() => {
+    'use strict';
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    /* ---------- Preloader ---------- */
+    const loader = $('#loader');
+    function finishLoading() {
+      if (!document.body.classList.contains('is-loading')) return;
+      document.body.classList.remove('is-loading');
+      loader?.classList.add('is-done');
+      setTimeout(() => loader?.remove(), 1100);
+      document.dispatchEvent(new Event('slay:ready'));
+    }
+    if (reduce) { finishLoading(); }
+    else {
+      const minTime = new Promise(r => setTimeout(r, 1450));
+      const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+      Promise.race([Promise.all([minTime, fonts]), new Promise(r => setTimeout(r, 2800))]).then(finishLoading);
+    }
+
+    const reel = $('.hero-reel video'), snd = $('.reel-sound');
+    if (reel) {
+      if (reduce) reel.removeAttribute('autoplay'); else reel.play().catch(() => {});
+      snd?.addEventListener('click', () => {
+        reel.muted = !reel.muted; if (!reel.muted) reel.play().catch(() => {});
+        snd.setAttribute('aria-pressed', String(!reel.muted));
+        snd.querySelector('span').textContent = reel.muted ? 'Sound off' : 'Sound on';
+      });
+    }
+
+    if (reduce) {
+      // Static fallbacks only
+      $$('[data-split-chars]').forEach(el => el.classList.add('is-in'));
+      window.slayFly = () => Promise.resolve();
+      return;
+    }
+    document.documentElement.classList.add('motion');
+
+    /* ---------- Split text ---------- */
+    function split(el, chars) {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      let i = 0;
+      el.innerHTML = text.split(/\s+/).map(word => {
+        const inner = chars
+          ? [...word].map(ch => `<span class="c" style="--i:${i++}">${ch}</span>`).join('')
+          : `<span class="wi" style="--i:${i++}">${word}</span>`;
+        return `<span class="w" aria-hidden="true">${inner}</span>`;
+      }).join(' ');
+      el.classList.add('split');
+      el.classList.remove('reveal', 'enter', 'enter-2');
+    }
+    const h1 = $('#top h1');
+    split(h1, true);
+    $$('main h2.display, main h3.display').forEach(el => split(el, false));
+    const mark = $('.footer-mark'); split(mark, true);
+
+    const settle = el => setTimeout(() => el.classList.add('settled'), 1400 + el.querySelectorAll('.c,.wi').length * 45);
+    document.addEventListener('slay:ready', () => requestAnimationFrame(() => { h1.classList.add('is-in'); settle(h1); }), { once: true });
+
+    const splitIO = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in'); settle(en.target); splitIO.unobserve(en.target);
+    }), { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+    $$('main h2.split, main h3.split, .footer-mark').forEach(el => splitIO.observe(el));
+
+    /* ---------- Feature icons: draw-in ---------- */
+    $$('.feature-icon svg path, .feature-icon svg rect, .feature-icon svg circle').forEach(p => p.setAttribute('pathLength', '1'));
+
+    /* ---------- Scroll progress + nav hide/show ---------- */
+    const progress = document.createElement('div'); progress.id = 'progress'; document.body.appendChild(progress);
+    const nav = $('#nav'), mega = $('#megaMenu');
+    let lastY = scrollY;
+
+    /* ---------- Hero: glow follows the pointer, content drifts on scroll ---------- */
+    const hero = $('#top'), heroContent = $('#heroContent'), glow = $('#heroGlow');
+    let gx = 70, gy = 30, tgx = 70, tgy = 30;
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      tgx = (e.clientX - r.left) / r.width * 100; tgy = (e.clientY - r.top) / r.height * 100;
+    });
+    hero.addEventListener('pointerleave', () => { tgx = 70; tgy = 30; });
+
+    /* ---------- Embers canvas ---------- */
+    const cvs = $('#embers'), ctx = cvs.getContext('2d');
+    let embers = [], heroVisible = true, cw = 0, ch = 0, mouse = { x: -999, y: -999 };
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    function sizeCanvas() {
+      const r = cvs.getBoundingClientRect(); cw = r.width; ch = r.height;
+      cvs.width = cw * dpr; cvs.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(clamp(cw / 18, 28, 80));
+      embers = Array.from({ length: count }, () => spawn(true));
+    }
+    function spawn(anywhere) {
+      return { x: Math.random() * cw, y: anywhere ? Math.random() * ch : ch + 10, r: Math.random() * 1.8 + .5,
+               vy: -(Math.random() * .9 + .35), vx: 0, ph: Math.random() * Math.PI * 2, life: Math.random() * .5 + .5,
+               hue: 14 + Math.random() * 26 };
+    }
+    hero.addEventListener('pointermove', e => { const r = cvs.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
+    addEventListener('resize', sizeCanvas); sizeCanvas();
+    function drawEmbers(t) {
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.globalCompositeOperation = 'lighter';
+      for (const p of embers) {
+        p.ph += .02;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14000) { const f = (1 - d2 / 14000) * 1.6; p.vx += dx / Math.sqrt(d2 + 1) * f * .25; }
+        p.vx *= .94;
+        p.x += Math.sin(p.ph) * .35 + p.vx; p.y += p.vy;
+        const a = clamp(p.y / ch, 0, 1) * p.life * (.6 + .4 * Math.sin(t / 200 + p.ph * 3));
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        g.addColorStop(0, `hsla(${p.hue},100%,62%,${a})`); g.addColorStop(1, `hsla(${p.hue},100%,50%,0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2); ctx.fill();
+        if (p.y < -20 || p.x < -20 || p.x > cw + 20) Object.assign(p, spawn(false));
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    /* ---------- Marquee: speeds up and reverses with scroll ---------- */
+    const track = $('.marquee-track');
+    track.style.animation = 'none';
+    let mx = 0, mdir = 1, mboost = 0;
+
+    /* ---------- Kinetic band ---------- */
+    const kinetic = $('.kinetic'), kRows = $$('.k-row');
+    let kVisible = false;
+    new IntersectionObserver(([en]) => { kVisible = en.isIntersecting; }).observe(kinetic);
+
+    /* ---------- About images: drift at different speeds ---------- */
+    const aboutFrames = $$('#about .frame');
+
+    /* ---------- One loop drives everything ---------- */
+    function frame(t) {
+      const y = scrollY, dy = y - lastY; lastY = y;
+      const docH = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${docH > 0 ? y / docH : 0})`;
+
+      // nav hide/show
+      const menuOpen = mega.classList.contains('is-open') || document.documentElement.style.overflow === 'hidden';
+      if (y > 500 && dy > 4 && !menuOpen) nav.classList.add('is-hidden');
+      else if (dy < -4 || y < 500) nav.classList.remove('is-hidden');
+
+      if (heroVisible) {
+        gx = lerp(gx, tgx, .08); gy = lerp(gy, tgy, .08);
+        glow.style.setProperty('--gx', gx + '%'); glow.style.setProperty('--gy', gy + '%');
+        const p = clamp(y / innerHeight, 0, 1);
+        heroContent.style.translate = `0 ${p * 120}px`;
+        heroContent.style.opacity = String(1 - p * 1.1);
+        drawEmbers(t);
+
+        if (dy !== 0) { mdir = dy > 0 ? 1 : -1; mboost = Math.min(Math.abs(dy) * .6, 18); }
+        mboost *= .92;
+        mx -= (0.6 + mboost) * mdir;
+        const half = track.scrollWidth / 2;
+        if (mx <= -half) mx += half; if (mx > 0) mx -= half;
+        track.style.transform = `translate3d(${mx}px,0,0)`;
+      }
+
+      if (kVisible) {
+        const r = kinetic.getBoundingClientRect();
+        const prog = (innerHeight - r.top) / (innerHeight + r.height); // 0..1 across the viewport
+        kRows.forEach(row => {
+          const dir = +row.dataset.k, overflow = row.scrollWidth - kinetic.clientWidth;
+          const x = dir < 0 ? -prog * overflow * .6 : -overflow * .6 + prog * overflow * .6;
+          row.style.transform = `translate3d(${x}px,0,0)`;
+        });
+      }
+
+      aboutFrames.forEach((f, i) => {
+        const r = f.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        f.style.translate = `0 ${c * (i ? -70 : 40)}px`;
+      });
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    /* ---------- Fine-pointer extras: cursor, magnetic buttons, card spotlight ---------- */
+    if (finePointer) {
+      const ring = document.createElement('div'); ring.id = 'cursor'; ring.innerHTML = '<span></span>';
+      const dot = document.createElement('div'); dot.id = 'cursorDot';
+      document.body.append(ring, dot);
+      let cx = innerWidth / 2, cy = innerHeight / 2, rx = cx, ry = cy;
+      addEventListener('pointermove', e => {
+        cx = e.clientX; cy = e.clientY; document.body.classList.add('cursor-on');
+        dot.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+        const labelled = e.target.closest('[data-cursor]');
+        const link = e.target.closest('a, button, label, input, select, summary');
+        ring.classList.toggle('is-label', !!labelled);
+        ring.classList.toggle('is-link', !labelled && !!link);
+        if (labelled) ring.firstChild.textContent = labelled.dataset.cursor;
+      });
+      document.addEventListener('pointerleave', () => document.body.classList.remove('cursor-on'));
+      addEventListener('pointerdown', () => ring.classList.add('is-down'));
+      addEventListener('pointerup', () => ring.classList.remove('is-down'));
+      (function follow() { rx = lerp(rx, cx, .18); ry = lerp(ry, cy, .18); ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; requestAnimationFrame(follow); })();
+
+      // Magnetic pull
+      $$('.btn-primary, .btn-light, #chatBtn, #cartBtn').forEach(el => {
+        el.addEventListener('pointermove', e => {
+          const r = el.getBoundingClientRect();
+          const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+          el.style.translate = `${x * .28}px ${y * .38}px`;
+        });
+        el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+      });
+
+      // Card spotlight follows the pointer
+      $('#productGrid').addEventListener('pointermove', e => {
+        const card = e.target.closest('.card'); if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`); card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+      $$('#productGrid .frame').forEach(f => f.dataset.cursor = 'View');
+
+      // Nav links scramble on hover
+      const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+/<>';
+      $$('nav[aria-label="Main"] a.link-draw').forEach(a => {
+        const orig = a.textContent; let raf;
+        a.addEventListener('mouseenter', () => {
+          cancelAnimationFrame(raf); a.style.minWidth = a.offsetWidth + 'px';
+          const start = performance.now();
+          (function tick(now) {
+            const p = (now - start) / 380;
+            a.textContent = [...orig].map((ch, i) => i < p * orig.length ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join('');
+            if (p < 1) raf = requestAnimationFrame(tick); else a.textContent = orig;
+          })(start);
+        });
+      });
+    }
+
+    /* ---------- Fly-to-cart (called by the cart code) ---------- */
+    window.slayFly = btn => new Promise(resolve => {
+      const img = btn.closest('.card')?.querySelector('img'), target = $('#cartBtn');
+      btn.textContent = 'Added ✓';
+      setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1400);
+      if (!img || !target) return resolve();
+      if (nav.classList.contains('is-hidden')) nav.classList.remove('is-hidden');
+      const a = img.getBoundingClientRect(), b = target.getBoundingClientRect();
+      const ghost = img.cloneNode(); ghost.removeAttribute('loading');
+      Object.assign(ghost.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px',
+        objectFit: 'cover', borderRadius: '18px', zIndex: 95, pointerEvents: 'none', boxShadow: '0 20px 60px rgba(255,90,31,.35)' });
+      document.body.appendChild(ghost);
+      const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+      ghost.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1, borderRadius: '18px' },
+        { transform: `translate(${dx * .45}px, ${dy * .45 - 120}px) scale(.45) rotate(-8deg)`, opacity: 1, offset: .5 },
+        { transform: `translate(${dx}px, ${dy}px) scale(.06) rotate(12deg)`, opacity: .4, borderRadius: '999px' },
+      ], { duration: 800, easing: 'cubic-bezier(.55,0,.25,1)' }).finished.then(() => {
+        ghost.remove();
+        target.classList.remove('nudge'); void target.offsetWidth; target.classList.add('nudge');
+        resolve();
+      });
+    });
+
+    // Cart count bumps whenever it changes
+    const count = $('#cartCount');
+    new MutationObserver(() => { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); })
+      .observe(count, { childList: true, characterData: true, subtree: true });
+
+    /* ---------- Perk modal: tile ripple, code scramble, ember burst ---------- */
+    $$('#perkModal .tile').forEach(tile => tile.addEventListener('pointerdown', e => {
+      const r = tile.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+      const rp = document.createElement('span'); rp.className = 'ripple';
+      Object.assign(rp.style, { width: s + 'px', height: s + 'px', left: e.clientX - r.left - s / 2 + 'px', top: e.clientY - r.top - s / 2 + 'px' });
+      tile.appendChild(rp); setTimeout(() => rp.remove(), 750);
+    }));
+
+    const step3 = $('#perkModal .step[data-step="3"]'), codeEl = $('#perkCode');
+    new MutationObserver(() => {
+      if (!step3.classList.contains('is-active') || step3.dataset.celebrated) return;
+      step3.dataset.celebrated = '1';
+      // scramble the code into place
+      const code = codeEl.textContent, chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', t0 = performance.now();
+      (function tick(now) {
+        const p = Math.min(1, (now - t0) / 1100);
+        codeEl.textContent = [...code].map((c, i) => i < p * code.length ? c : chars[(Math.random() * chars.length) | 0]).join('');
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+      // ember burst from the code box
+      const box = $('#perkModal .modal-box'), origin = codeEl.getBoundingClientRect(), br = box.getBoundingClientRect();
+      for (let i = 0; i < 46; i++) {
+        const s = document.createElement('span');
+        const size = 4 + Math.random() * 7;
+        Object.assign(s.style, { position: 'absolute', width: size + 'px', height: size + 'px', borderRadius: Math.random() > .5 ? '999px' : '2px',
+          background: ['#ff5a1f', '#ff7a47', '#ffb37a', '#f2f0eb'][i % 4], left: origin.left - br.left + origin.width / 2 + 'px',
+          top: origin.top - br.top + origin.height / 2 + 'px', pointerEvents: 'none' });
+        box.appendChild(s);
+        const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 180;
+        s.animate([
+          { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+          { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist - 60}px) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: .6 },
+          { transform: `translate(${Math.cos(ang) * dist * 1.15}px, ${Math.sin(ang) * dist + 80}px) rotate(${Math.random() * 720}deg)`, opacity: 0 },
+        ], { duration: 1300 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' }).finished.then(() => s.remove());
+      }
+    }).observe(step3, { attributes: true, attributeFilter: ['class'] });
+  })();
+  </script>
+</body>
+</html>
