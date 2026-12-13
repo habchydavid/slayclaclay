@@ -1775,7 +1775,8 @@
       }, i * 90);
     }
     document.addEventListener('slay:ready', () => {
-      setTimeout(() => erupt(8), 500);
+      const bigBurst = () => locked() ? setTimeout(bigBurst, 400) : erupt(8);   // waits for the discount pop-up to close
+      setTimeout(bigBurst, 500);
       setInterval(() => { if (!document.hidden && scrollY < innerHeight * .6) erupt(Math.random() < .35 ? 2 : 1); }, 2300);
     }, { once: true });
     reelCard.addEventListener('click', e => { if (!e.target.closest('.reel-sound')) erupt(12); });
