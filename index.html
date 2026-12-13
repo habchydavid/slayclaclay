@@ -153,26 +153,156 @@
     .logo-lg .logo-slay { font-size:64px; } .logo-lg .logo-cla { font-size:16px; padding-bottom:9px; }
     .ar { font-family: "Segoe UI", Tahoma, system-ui, sans-serif; letter-spacing:0 !important; text-transform:none !important; font-stretch:100%; }
 
-    /* Hero reel: full-bleed on phones, a tilted 9:16 card on desktop */
-    #heroContent { pointer-events:none; }
+    /* ---------- Hero ---------- */
+    #heroContent { position:relative; z-index:2; pointer-events:none; }
     #heroContent a, #heroContent button, #heroContent h1, #heroContent p { pointer-events:auto; }
-    .hero-reel { position:absolute; inset:0; overflow:hidden; background:#121212; }
-    .hero-reel video { width:100%; height:100%; object-fit:cover; display:block; }
-    .hero-reel::after { content:""; position:absolute; inset:0; pointer-events:none;
-                        background: linear-gradient(to top, #0a0a0a 6%, rgba(10,10,10,.62) 48%, rgba(10,10,10,.38)); }
-    .reel-sound { display:none; }
-    @media (min-width: 1024px) {
-      .hero-reel { inset:auto; top:50%; right:max(32px, calc((100% - 1320px) / 2 + 32px)); translate:0 -56%; rotate:3deg;
-                   width:clamp(250px, 21vw, 320px); aspect-ratio:9/16; border-radius:28px; border:1px solid rgba(242,240,235,.16);
-                   box-shadow: 0 40px 90px rgba(0,0,0,.65); transition: rotate .6s cubic-bezier(.22,1,.36,1), scale .6s cubic-bezier(.22,1,.36,1); }
-      .hero-reel:hover { rotate:0deg; scale:1.02; }
-      .hero-reel::after { background: linear-gradient(to top, rgba(10,10,10,.55), transparent 32%); }
-      .reel-sound { display:inline-flex; align-items:center; gap:8px; position:absolute; z-index:2; left:14px; bottom:14px; min-height:40px; padding:0 14px;
-                    border-radius:999px; background:rgba(10,10,10,.6); backdrop-filter:blur(8px); color:#f2f0eb; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-                    border:1px solid rgba(242,240,235,.2); transition: background-color .25s, color .25s, transform .2s; }
-      .reel-sound:hover { background:#ff5a1f; color:#0a0a0a; transform: translateY(-2px); }
-      .reel-sound[aria-pressed="true"] { background:#f2f0eb; color:#0a0a0a; }
+    #top { background:
+      radial-gradient(55% 60% at 76% 44%, rgba(255,90,31,.22), transparent 70%),
+      radial-gradient(45% 45% at 8% 100%, rgba(255,60,10,.12), transparent 70%), #0a0a0a; }
+    .hero-word { position:absolute; right:-3%; top:46%; translate:0 -50%; font-size:clamp(9rem, 33vw, 34rem); line-height:.8;
+                 color:transparent; -webkit-text-stroke:1.5px rgba(242,240,235,.06); pointer-events:none; user-select:none; }
+
+    /* ---------- Lighter cut-outs (shared) ---------- */
+    .lt { position:relative; display:block; height:100%; width:max-content; }
+    .lt > img { display:block; height:100%; width:auto; max-width:none; user-select:none; -webkit-user-drag:none; pointer-events:none;
+                filter: drop-shadow(0 22px 28px rgba(0,0,0,.55)); }
+    /* Nozzle position of each case (where the flame comes out), as % of the cut-out */
+    .lt-lips  { --nx:38%; --ny:3.4%; }
+    .lt-r     { --nx:36%; --ny:5.4%; }
+    .lt-e     { --nx:30%; --ny:2.4%; }
+    .lt-poker { --nx:32%; --ny:2.6%; }
+    .flame { position:absolute; left:var(--nx,40%); top:var(--ny,1%); width:max(30%, 18px); aspect-ratio:1/2.4; translate:-50% -94%; scale:0;
+             transform-origin:50% 100%; pointer-events:none; transition: scale .3s cubic-bezier(.3,1.7,.5,1); }
+    .flame::before { content:""; position:absolute; inset:0; border-radius:50% 50% 45% 45% / 66% 66% 34% 34%; transform-origin:50% 100%;
+                     background: radial-gradient(55% 42% at 50% 80%, #fff 0 16%, #ffe7a3 28%, #ffab3d 50%, rgba(255,90,31,.9) 64%, rgba(255,60,10,0) 78%);
+                     animation: flameDance .13s ease-in-out infinite alternate; }
+    .flame::after { content:""; position:absolute; left:34%; right:34%; bottom:3%; height:20%; border-radius:50%;
+                    background: radial-gradient(closest-side, rgba(140,180,255,.95), rgba(70,120,255,0)); }
+    .flame i { position:absolute; left:-170%; right:-170%; top:-30%; bottom:-45%; z-index:-1; border-radius:50%;
+               background: radial-gradient(closest-side, rgba(255,150,50,.5), rgba(255,90,31,0)); filter: blur(4px); }
+    .is-lit > .flame { scale:1; }
+    @keyframes flameDance { 0% { transform: scale(1,1) skewX(0deg); } 50% { transform: scale(.92,1.1) skewX(4deg); } 100% { transform: scale(1.05,.94) skewX(-4deg); } }
+    .spark { position:fixed; left:0; top:0; z-index:96; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:999px; pointer-events:none;
+             background:#ffc27a; box-shadow:0 0 8px 2px rgba(255,120,40,.85); }
+
+    /* ---------- Hero: floating cases ---------- */
+    .floaters { position:absolute; inset:0; z-index:1; pointer-events:none; }
+    .fl { position:absolute; left:var(--x); top:var(--y); height:var(--h); will-change:transform; }
+    .fl-in { height:100%; }
+    .fl .lt { pointer-events:auto; cursor:pointer; rotate:var(--r, 0deg); }
+    .fl .lt > img { transition: scale .5s cubic-bezier(.34,1.56,.64,1), filter .4s; }
+    .fl .lt:hover > img { scale:1.07; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 28px rgba(255,90,31,.5)); }
+    html.motion .fl .lt { rotate:0deg; }             /* the script drives rotation once motion is on */
+    html.motion .fl-in { opacity:0; }                 /* the entrance brings them in */
+    /* phones: cases fill the top of the hero, above the headline */
+    .fl-e     { --x:52%; --y:2%;  --h:21%; --r: 9deg; }
+    .fl-lips  { --x:79%; --y:6%;  --h:17%; --r:-13deg; }
+    .fl-r     { --x:6%;  --y:5%;  --h:15%; --r:-18deg; }
+    .fl-poker { --x:29%; --y:0%;  --h:14%; --r: 20deg; }
+    @media (max-width: 639px) and (max-height: 720px) {
+      .fl-e { --h:16%; } .fl-lips { --h:13%; } .fl-r { --h:12%; } .fl-poker { --h:11%; }
     }
+    @media (max-width: 389px) { #top h1 { font-size:14.4vw; } }
+    @media (max-width: 399px) { html.motion .lu-dots { display:none; } }
+    @media (min-width: 640px) {
+      .fl-e { --x:56%; --h:38%; } .fl-lips { --x:80%; --h:31%; } .fl-r { --x:10%; --h:25%; } .fl-poker { --x:34%; --h:23%; }
+    }
+    @media (min-width: 1024px) {
+      .fl-e     { --x:65%; --y:15%; --h:60%; --r: 8deg; }
+      .fl-lips  { --x:83%; --y:37%; --h:46%; --r:-14deg; }
+      .fl-r     { --x:52%; --y:5%;  --h:29%; --r:-22deg; }
+      .fl-poker { --x:85%; --y:2%;  --h:30%; --r: 26deg; }
+    }
+
+    /* ---------- Marquee + kinetic band: spinning cases as separators ---------- */
+    .mq-l { height:26px; width:auto; align-self:center; animation: spin 2.8s linear infinite; filter: drop-shadow(0 0 6px rgba(255,90,31,.35)); }
+    .mq-l:nth-of-type(even) { animation-direction: reverse; animation-duration: 3.6s; }
+    .k-row i.kl { font-size:1em; display:flex; align-items:center; }
+    .k-row i.kl img { height:.82em; width:auto; display:block; will-change:transform; filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
+
+    /* ---------- Line-up: static grid by default, pinned scroll show with motion ---------- */
+    .lineup { position:relative; border-top:1px solid #1c1c1c; }
+    .lu-sticky { position:relative; padding: 6rem 0; }
+    .lu-head { max-width:1320px; margin:0 auto 3rem; padding: 0 1rem; }
+    .lu-list { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:3rem 1.5rem; max-width:1320px; margin:0 auto; }
+    .lu-list { padding: 0 1rem; }
+    @media (min-width:640px) { .lu-head, .lu-list { padding-left:2rem; padding-right:2rem; } }
+    @media (min-width:1024px) { .lu-list { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .lu-item { display:flex; flex-direction:column; align-items:center; gap:1.25rem; text-align:center; }
+    .lu-l { height: clamp(200px, 32vw, 300px); }
+    .lu-cap { display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+    .lu-name { font-stretch:125%; font-weight:850; text-transform:uppercase; letter-spacing:-.02em; line-height:.95; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+    .lu-desc { color:#8a8a8a; max-width:34ch; }
+    .lu-buy { display:flex; align-items:center; gap:1rem; margin-top:.4rem; }
+    .lu-price { font-size:1.25rem; font-weight:700; }
+    .lu-bg, .lu-names, .lu-dots, .lu-count-wrap { display:none; }
+
+    html.motion .lineup { height: 440vh; }
+    html.motion .lu-sticky { position:sticky; top:0; height:100vh; height:100svh; overflow:clip; padding:0; }
+    html.motion .lu-bg { display:block; position:absolute; inset:0; --lu-c: 62 36 24;
+      background: radial-gradient(70% 75% at 62% 52%, rgb(var(--lu-c) / 1), rgb(var(--lu-c) / .45) 42%, #0a0a0a 88%); }
+    html.motion .lu-names { display:block; position:absolute; inset:0; pointer-events:none; overflow:clip; }
+    html.motion .lu-names span { position:absolute; left:50%; top:52%; translate:-50% -50%; white-space:nowrap; line-height:.8;
+      font-size:clamp(4.5rem, 17vw, 19rem); color:transparent; -webkit-text-stroke:2px rgba(242,240,235,.16); will-change:transform,opacity; }
+    html.motion .lu-head { position:absolute; z-index:3; left:max(1rem, calc((100% - 1320px) / 2 + 2rem)); top:13svh; margin:0; padding:0; max-width:none; }
+    html.motion .lu-count-wrap { display:inline; }
+    html.motion .lu-list { display:block; }
+    html.motion .lu-item { display:contents; }
+    html.motion .lu-l { position:absolute; left:62%; top:57%; height:min(57svh, 600px); translate:-50% -50%; z-index:2; cursor:pointer; will-change:transform,opacity; }
+    html.motion .lu-cap { position:absolute; z-index:3; left:max(1rem, calc((100% - 1320px) / 2 + 2rem)); bottom:11svh; width:min(400px, calc(100% - 2rem));
+      align-items:flex-start; text-align:left; opacity:0; visibility:hidden; transform: translateY(26px);
+      transition: opacity .4s, transform .6s cubic-bezier(.22,1,.36,1), visibility 0s .4s; }
+    html.motion .lu-item.is-active .lu-cap { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+    html.motion .lu-name { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+    html.motion .lu-desc { color:rgba(242,240,235,.72); }
+    html.motion .lu-dots { display:flex; flex-direction:column; gap:12px; position:absolute; z-index:3; right:max(1rem, calc((100% - 1320px) / 2 + 2rem)); top:50%; translate:0 -50%; }
+    .lu-dots i { width:10px; height:10px; border-radius:999px; border:1.5px solid rgba(242,240,235,.5); transition: background-color .3s, transform .3s, border-color .3s; }
+    .lu-dots i.is-on { background:#ff5a1f; border-color:#ff5a1f; transform: scale(1.35); }
+    @media (max-width: 1023px) {
+      html.motion .lu-head { top:9svh; }
+      html.motion .lu-l { left:50%; top:49%; height:37svh; }
+      html.motion .lu-cap { left:1rem; right:1rem; width:auto; bottom:3.5svh; }
+      html.motion .lu-names span { top:49%; }
+      html.motion .lu-dots { top:calc(9svh + 3px); right:1rem; translate:none; flex-direction:row; }
+    }
+
+    /* ---------- Best sellers: the case lifts out of its photo ---------- */
+    .pop-wrap { position:relative; }
+    .pop { position:absolute; z-index:3; max-width:none; pointer-events:none; opacity:0; transform-origin:50% 92%;
+           transition: opacity .3s, transform .75s cubic-bezier(.34,1.45,.5,1), filter .5s; }
+    .card:hover .pop, .card.is-popped .pop { opacity:1; transform: translateY(-13%) scale(1.17) rotate(-5deg);
+           filter: drop-shadow(0 30px 26px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(255,90,31,.4)); }
+    .card .frame > img { transition: transform .9s var(--ease-out), filter .5s; }
+    .card:hover .frame > img, .card.is-popped .frame > img { filter: brightness(.35) saturate(.5) blur(3px); }
+    .card:hover, .card.is-popped { z-index:2; }
+
+    /* ---------- Reel: the phone with cases orbiting it ---------- */
+    .orbit-stage { position:relative; height: clamp(520px, 80vh, 760px); display:flex; align-items:center; justify-content:center; }
+    .phone { position:relative; z-index:2; height:84%; aspect-ratio:9/16; border-radius:36px; padding:8px; background:#141414;
+             border:1px solid #2c2c2c; box-shadow: 0 50px 110px rgba(0,0,0,.65), 0 0 80px rgba(255,90,31,.12); }
+    .phone video { width:100%; height:100%; object-fit:cover; border-radius:28px; display:block; background:#121212; }
+    .reel-sound { display:inline-flex; align-items:center; gap:8px; position:absolute; z-index:2; left:22px; bottom:22px; min-height:44px; padding:0 16px;
+                  border-radius:999px; background:rgba(10,10,10,.62); backdrop-filter:blur(8px); color:#f2f0eb; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+                  border:1px solid rgba(242,240,235,.22); transition: background-color .25s, color .25s, transform .2s; }
+    .reel-sound:hover { background:#ff5a1f; color:#0a0a0a; transform: translateY(-2px); }
+    .reel-sound[aria-pressed="true"] { background:#f2f0eb; color:#0a0a0a; }
+    .orb { position:absolute; height:28%; width:auto; max-width:none; translate:-50% -50%; z-index:3; pointer-events:none; will-change:transform;
+           filter: drop-shadow(0 24px 28px rgba(0,0,0,.6)); transition: filter .4s; }
+    .orb.is-back { z-index:1; filter: brightness(.45) blur(1.5px); }
+    .orb:nth-of-type(1) { left:14%; top:26%; } .orb:nth-of-type(2) { left:86%; top:30%; }
+    .orb:nth-of-type(3) { left:12%; top:76%; } .orb:nth-of-type(4) { left:88%; top:74%; }
+
+    /* ---------- Who took my lighter? (physics pile) ---------- */
+    .pile { position:relative; height:max(660px, 100svh); border-top:1px solid #1c1c1c; overflow:clip;
+            background: radial-gradient(80% 60% at 50% 100%, rgba(255,90,31,.16), transparent 70%), #0a0a0a; }
+    .pile-copy { position:relative; z-index:2; pointer-events:none; }
+    .pile-copy button { pointer-events:auto; background:rgba(10,10,10,.82); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .pile-stage { position:absolute; inset:0; z-index:1; }
+    .pile-stage canvas { width:100%; height:100%; display:block; }
+    .pile-static { position:absolute; inset:auto 0 0 0; height:38%; pointer-events:none; }
+    .pile-static img { position:absolute; bottom:-2%; height:70%; width:auto; filter: drop-shadow(0 18px 22px rgba(0,0,0,.6)); }
+    .pile.is-live .pile-static { display:none; }
+    html:not(.motion) .pile-hint, html:not(.motion) #pileMore { display:none; }
   </style>
 </head>
 
@@ -281,25 +411,22 @@
 
   <main id="main">
     <!-- =========================================================
-         HERO — "Styled to slay" + brand reel
-         Drop a background video in: uncomment the <video> and set src + poster.
+         HERO — "Styled to slay" with floating, lightable cases
          ========================================================= -->
     <section id="top" class="relative isolate min-h-[calc(100svh-112px)] flex flex-col overflow-clip">
       <div class="absolute inset-0 -z-10">
-        <img src="assets/case-e-fire.jpg" alt="" class="hero-media w-full h-full object-cover" />
         <div id="heroGlow" class="absolute inset-0"></div>
+        <div class="hero-word display" aria-hidden="true">Slay</div>
         <canvas id="embers" class="absolute inset-0 w-full h-full"></canvas>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20"></div>
-        <!-- Brand reel: full-bleed on phones, a 9:16 card on desktop. Replace assets/reel.mp4 with a new cut any time. -->
-        <div class="hero-reel" data-cursor="Reel">
-          <video muted loop playsinline preload="auto" poster="assets/reel-poster.jpg" aria-label="Slay Cla brand reel">
-            <source src="assets/reel.mp4" type="video/mp4" />
-          </video>
-          <button type="button" class="reel-sound" aria-pressed="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
-            <span>Sound off</span>
-          </button>
-        </div>
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent"></div>
+      </div>
+
+      <!-- Floating cases. Click (or tap) one to light it. -->
+      <div class="floaters" aria-hidden="true">
+        <div class="fl fl-e"     data-depth="1"   data-r="8"   data-sx=".35"><div class="fl-in"><div class="lt lt-e" data-cursor="Light it"><img src="assets/cutouts/e.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
+        <div class="fl fl-lips"  data-depth=".75" data-r="-14" data-sx="1"><div class="fl-in"><div class="lt lt-lips" data-cursor="Light it"><img src="assets/cutouts/lips.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
+        <div class="fl fl-r"     data-depth=".45" data-r="-22" data-sx="-1"><div class="fl-in"><div class="lt lt-r" data-cursor="Light it"><img src="assets/cutouts/r.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
+        <div class="fl fl-poker" data-depth=".55" data-r="26"  data-sx=".8"><div class="fl-in"><div class="lt lt-poker" data-cursor="Light it"><img src="assets/cutouts/poker.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
       </div>
 
       <div id="heroContent" class="mx-auto max-w-wrap w-full px-4 sm:px-8 lg:pr-[420px] flex-1 flex flex-col justify-end pb-16 sm:pb-24 pt-24">
@@ -319,8 +446,8 @@
       <!-- Marquee strip -->
       <div class="border-y border-ash bg-ink/70 backdrop-blur-sm overflow-clip" aria-hidden="true">
         <div class="marquee-track flex w-max gap-12 py-4 eyebrow text-smoke whitespace-nowrap">
-          <span>Handmade clay</span><span class="text-flame">✦</span><span>One of one</span><span class="text-flame">✦</span><span>Custom initials</span><span class="text-flame">✦</span><span>Made with love</span><span class="text-flame">✦</span><span>Styled to slay</span><span class="text-flame">✦</span>
-          <span>Handmade clay</span><span class="text-flame">✦</span><span>One of one</span><span class="text-flame">✦</span><span>Custom initials</span><span class="text-flame">✦</span><span>Made with love</span><span class="text-flame">✦</span><span>Styled to slay</span><span class="text-flame">✦</span>
+          <span>Handmade clay</span><img class="mq-l" src="assets/cutouts/lips.webp" alt="" /><span>One of one</span><img class="mq-l" src="assets/cutouts/r.webp" alt="" /><span>Custom initials</span><img class="mq-l" src="assets/cutouts/e.webp" alt="" /><span>Made with love</span><img class="mq-l" src="assets/cutouts/poker.webp" alt="" /><span>Styled to slay</span><img class="mq-l" src="assets/cutouts/lips.webp" alt="" />
+          <span>Handmade clay</span><img class="mq-l" src="assets/cutouts/r.webp" alt="" /><span>One of one</span><img class="mq-l" src="assets/cutouts/e.webp" alt="" /><span>Custom initials</span><img class="mq-l" src="assets/cutouts/poker.webp" alt="" /><span>Made with love</span><img class="mq-l" src="assets/cutouts/lips.webp" alt="" /><span>Styled to slay</span><img class="mq-l" src="assets/cutouts/r.webp" alt="" />
         </div>
       </div>
     </section>
@@ -418,10 +545,65 @@
          ========================================================= -->
     <section class="kinetic py-14 sm:py-20 border-t border-ash overflow-clip" aria-hidden="true">
       <div class="k-row display" data-k="-1">
-        <span>Styled to slay</span><i>✦</i><span>Styled to slay</span><i>✦</i><span>Styled to slay</span><i>✦</i><span>Styled to slay</span><i>✦</i>
+        <span>Styled to slay</span><i class="kl"><img src="assets/cutouts/lips.webp" alt="" loading="lazy" /></i><span>Styled to slay</span><i class="kl"><img src="assets/cutouts/r.webp" alt="" loading="lazy" /></i><span>Styled to slay</span><i class="kl"><img src="assets/cutouts/e.webp" alt="" loading="lazy" /></i><span>Styled to slay</span><i class="kl"><img src="assets/cutouts/poker.webp" alt="" loading="lazy" /></i>
       </div>
       <div class="k-row k-outline display" data-k="1">
-        <span>Handmade clay</span><i>✦</i><span class="ar" lang="ar" dir="rtl">مين أخد القداحة؟</span><i>✦</i><span>One of one</span><i>✦</i><span>Custom initials</span><i>✦</i><span>Made with love</span><i>✦</i><span>Handmade clay</span><i>✦</i>
+        <span>Handmade clay</span><i class="kl"><img src="assets/cutouts/lips.webp" alt="" loading="lazy" /></i><span class="ar" lang="ar" dir="rtl">مين أخد القداحة؟</span><i class="kl"><img src="assets/cutouts/r.webp" alt="" loading="lazy" /></i><span>One of one</span><i class="kl"><img src="assets/cutouts/e.webp" alt="" loading="lazy" /></i><span>Custom initials</span><i class="kl"><img src="assets/cutouts/poker.webp" alt="" loading="lazy" /></i><span>Made with love</span><i class="kl"><img src="assets/cutouts/lips.webp" alt="" loading="lazy" /></i><span>Handmade clay</span><i class="kl"><img src="assets/cutouts/r.webp" alt="" loading="lazy" /></i>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         LINE-UP — pinned scroll show: each case flips in, the room changes colour
+         (a plain grid for visitors who turn motion off)
+         ========================================================= -->
+    <section id="lineup" class="lineup scroll-mt-16" aria-labelledby="lineupTitle">
+      <div class="lu-sticky">
+        <div class="lu-bg"></div>
+        <div class="lu-names" aria-hidden="true"><span class="display">Smoking lips</span><span class="display">Initial R</span><span class="display">Initial E</span><span class="display">Lucky table</span></div>
+        <div class="lu-head">
+          <p class="eyebrow text-flame">The line-up<span class="lu-count-wrap"> · <span class="lu-count">01</span> / 04</span></p>
+          <h2 id="lineupTitle" class="display text-[clamp(2.2rem,5.5vw,4.6rem)] mt-3">Meet the cases</h2>
+        </div>
+        <div class="lu-list">
+          <div class="lu-item" data-c="62 36 24">
+            <div class="lu-l lt lt-lips" aria-hidden="true" data-cursor="Light it"><img src="assets/cutouts/lips.webp" alt="" draggable="false" loading="lazy" /><span class="flame"><i></i></span></div>
+            <div class="lu-cap">
+              <h3 class="lu-name">Smoking Lips</h3>
+              <p class="lu-desc">Shades on, cigarette in, glossy red lips. The original Slay Cla face.</p>
+              <div class="lu-buy"><span class="lu-price">$22.00</span>
+                <button type="button" class="btn btn-primary lu-add" data-add="smoking-lips" aria-label="Add Smoking Lips to cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="lu-item" data-c="46 12 26">
+            <div class="lu-l lt lt-r" aria-hidden="true" data-cursor="Light it"><img src="assets/cutouts/r.webp" alt="" draggable="false" loading="lazy" /><span class="flame"><i></i></span></div>
+            <div class="lu-cap">
+              <h3 class="lu-name">Initial Case — R</h3>
+              <p class="lu-desc">A raised white R on gloss black. Pick any letter you want.</p>
+              <div class="lu-buy"><span class="lu-price">$20.00</span>
+                <button type="button" class="btn btn-primary lu-add" data-add="initial-r" aria-label="Add Initial Case — R to cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="lu-item" data-c="74 16 4">
+            <div class="lu-l lt lt-e" aria-hidden="true" data-cursor="Light it"><img src="assets/cutouts/e.webp" alt="" draggable="false" loading="lazy" /><span class="flame"><i></i></span></div>
+            <div class="lu-cap">
+              <h3 class="lu-name">Initial Case — E</h3>
+              <p class="lu-desc">Red on red with a black outline. Built to look as hot as it gets.</p>
+              <div class="lu-buy"><span class="lu-price">$20.00</span>
+                <button type="button" class="btn btn-primary lu-add" data-add="initial-e" aria-label="Add Initial Case — E to cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="lu-item" data-c="8 50 34">
+            <div class="lu-l lt lt-poker" aria-hidden="true" data-cursor="Light it"><img src="assets/cutouts/poker.webp" alt="" draggable="false" loading="lazy" /><span class="flame"><i></i></span></div>
+            <div class="lu-cap">
+              <h3 class="lu-name">Lucky Table</h3>
+              <p class="lu-desc">Aces, dice, the 8 ball and a cigar on poker-table green.</p>
+              <div class="lu-buy"><span class="lu-price">$25.00</span>
+                <button type="button" class="btn btn-primary lu-add" data-add="lucky-table" aria-label="Add Lucky Table to cart">Add to Cart</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="lu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
@@ -436,6 +618,36 @@
         </div>
         <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         REEL — the brand video in a phone, cases orbiting it
+         ========================================================= -->
+    <section id="reel" class="py-24 sm:py-32 overflow-clip scroll-mt-16">
+      <div class="mx-auto max-w-wrap px-4 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-flame reveal">On the street</p>
+          <h2 class="display text-[clamp(2.4rem,6vw,5rem)] mt-4 reveal" data-delay="1">Seen in the wild</h2>
+          <p class="mt-6 text-smoke text-lg max-w-[44ch] reveal" data-delay="2">Carried every day, shot on the street. New drops land on Instagram first.</p>
+          <a href="https://www.instagram.com/slayclaclay/" target="_blank" rel="noopener" class="btn btn-light mt-10 w-full sm:w-auto reveal" data-delay="3">Follow @slayclaclay <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="lg:col-span-7 orbit-stage">
+          <div class="phone">
+            <video id="reelVideo" muted loop playsinline preload="metadata" poster="assets/reel-poster.jpg" aria-label="Slay Cla brand reel">
+              <source src="assets/reel.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="reel-sound" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
+              <span>Sound off</span>
+            </button>
+          </div>
+          <img class="orb" src="assets/cutouts/lips.webp" alt="" loading="lazy" />
+          <img class="orb" src="assets/cutouts/r.webp" alt="" loading="lazy" />
+          <img class="orb" src="assets/cutouts/e.webp" alt="" loading="lazy" />
+          <img class="orb" src="assets/cutouts/poker.webp" alt="" loading="lazy" />
+        </div>
       </div>
     </section>
 
@@ -458,6 +670,25 @@
           <div class="frame zoom aspect-[3/4] rounded-3xl reveal"><img src="assets/model-sunglasses.jpg" alt="Model in sunglasses holding a purple Slay Cla case" class="object-[50%_35%]" loading="lazy" /></div>
           <div class="frame zoom aspect-[3/4] rounded-3xl mt-12 reveal" data-delay="2"><img src="assets/model-bench.jpg" alt="Model leaning on a stone bench with a Slay Cla case" class="object-[50%_45%]" loading="lazy" /></div>
         </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WHO TOOK MY LIGHTER? — cases rain down; grab and throw them
+         ========================================================= -->
+    <section id="pile" class="pile" aria-labelledby="pileTitle">
+      <div class="pile-stage" data-cursor="Grab"><canvas id="pileCanvas" aria-hidden="true"></canvas></div>
+      <div class="pile-static" aria-hidden="true">
+        <img src="assets/cutouts/lips.webp" alt="" loading="lazy" style="left:8%; rotate:-74deg;" />
+        <img src="assets/cutouts/poker.webp" alt="" loading="lazy" style="left:34%; rotate:12deg;" />
+        <img src="assets/cutouts/e.webp" alt="" loading="lazy" style="left:58%; rotate:-8deg;" />
+        <img src="assets/cutouts/r.webp" alt="" loading="lazy" style="left:80%; rotate:68deg;" />
+      </div>
+      <div class="pile-copy mx-auto max-w-wrap px-4 sm:px-8 pt-24 sm:pt-28">
+        <p class="eyebrow text-flame"><span class="ar" lang="ar" dir="rtl">مين أخد القداحة؟</span> 👀</p>
+        <h2 id="pileTitle" class="display text-[clamp(2.4rem,7vw,6rem)] mt-4 max-w-[12ch]">Who took my lighter?</h2>
+        <p class="pile-hint mt-5 text-smoke text-lg">Grab one and throw it.</p>
+        <button type="button" id="pileMore" class="btn btn-ghost mt-8">Drop more cases</button>
       </div>
     </section>
   </main>
@@ -689,11 +920,14 @@
     const SHOW_PERK_DELAY_MS = 3200; // after the preloader and hero entrance
     // SAMPLE names and prices — replace with your real catalogue before launch.
     const PRODUCTS = [
-      { id: 'smoking-lips', name: 'Smoking Lips',     cat: 'Signature Cases', price: 22.00, img: 'assets/case-face-ashtray.jpg' },
-      { id: 'initial-r',    name: 'Initial Case — R', cat: 'Initial Cases',   price: 20.00, img: 'assets/case-r-graffiti.jpg' },
-      { id: 'initial-e',    name: 'Initial Case — E', cat: 'Initial Cases',   price: 20.00, img: 'assets/case-e-fire.jpg' },
-      { id: 'lucky-table',  name: 'Lucky Table',      cat: 'Signature Cases', price: 25.00, img: 'assets/case-poker-workbench.jpg' },
+      { id: 'smoking-lips', name: 'Smoking Lips',     cat: 'Signature Cases', price: 22.00, img: 'assets/case-face-ashtray.jpg', cut: 'lips-tray' },
+      { id: 'initial-r',    name: 'Initial Case — R', cat: 'Initial Cases',   price: 20.00, img: 'assets/case-r-graffiti.jpg', cut: 'r' },
+      { id: 'initial-e',    name: 'Initial Case — E', cat: 'Initial Cases',   price: 20.00, img: 'assets/case-e-fire.jpg', cut: 'e' },
+      { id: 'lucky-table',  name: 'Lucky Table',      cat: 'Signature Cases', price: 25.00, img: 'assets/case-poker-workbench.jpg', cut: 'poker-flat' },
     ];
+
+    // Where each product's case sits inside its photo (x, y, width, height as fractions), so it can lift out of the card
+    const CUT_BOX = { 'lips-tray': [0.3456, 0.3619, 0.4078, 0.5975], r: [0.3692, 0.3211, 0.2983, 0.518], e: [0.3523, 0.2301, 0.3358, 0.5909], 'poker-flat': [0.2792, 0.2781, 0.4292, 0.3925] };
 
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -841,7 +1075,10 @@
     /* ---------------- Product grid ---------------- */
     $('#productGrid').innerHTML = PRODUCTS.map((p, i) => `
       <article class="card group bg-ink border border-ash rounded-3xl p-3 flex flex-col reveal" data-delay="${i % 4}">
-        <div class="frame zoom aspect-[4/5] rounded-2xl"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+        <div class="pop-wrap">
+          <div class="frame zoom aspect-[4/5] rounded-2xl"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+          ${p.cut && CUT_BOX[p.cut] ? `<img class="pop" src="assets/cutouts/${p.cut}.webp" alt="" aria-hidden="true" loading="lazy" data-box="${CUT_BOX[p.cut].join(',')}" />` : ''}
+        </div>
         <div class="px-2 pt-4 pb-2 flex-1 flex flex-col">
           <p class="eyebrow text-smoke !text-[11px]">${p.cat}</p>
           <h3 class="font-bold mt-1.5 leading-snug">${p.name}</h3>
@@ -851,7 +1088,7 @@
           </div>
         </div>
       </article>`).join('');
-    $('#productGrid').addEventListener('click', e => {
+    document.addEventListener('click', e => {
       const b = e.target.closest('[data-add]'); if (!b) return;
       (window.slayFly ? window.slayFly(b) : Promise.resolve()).then(() => addToCart(b.dataset.add));
     });
@@ -1141,14 +1378,39 @@
       Promise.race([Promise.all([minTime, fonts]), new Promise(r => setTimeout(r, 2800))]).then(finishLoading);
     }
 
-    const reel = $('.hero-reel video'), snd = $('.reel-sound');
+    /* ---------- Reel: loads as it nears the screen, plays only while on screen ---------- */
+    const reel = $('#reelVideo'), snd = $('.reel-sound');
     if (reel) {
-      if (reduce) reel.removeAttribute('autoplay'); else reel.play().catch(() => {});
       snd?.addEventListener('click', () => {
         reel.muted = !reel.muted; if (!reel.muted) reel.play().catch(() => {});
         snd.setAttribute('aria-pressed', String(!reel.muted));
         snd.querySelector('span').textContent = reel.muted ? 'Sound off' : 'Sound on';
       });
+      if (reduce) { reel.controls = true; if (snd) snd.style.display = 'none'; }   // visitor starts it with the built-in controls
+      else if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([en], o) => { if (en.isIntersecting) { reel.preload = 'auto'; o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(reel);
+        new IntersectionObserver(([en]) => { if (en.isIntersecting) reel.play().catch(() => {}); else reel.pause(); }, { threshold: .2 }).observe(reel);
+      }
+    }
+
+    /* ---------- Best sellers: place each lift-out case exactly over its photo ---------- */
+    const pops = $$('.pop');
+    function placePops() {
+      pops.forEach(pop => {
+        const wrap = pop.parentElement, photo = $('.frame > img', wrap);
+        if (!photo.naturalWidth) return;
+        const fw = wrap.clientWidth, fh = wrap.clientHeight, iw = photo.naturalWidth, ih = photo.naturalHeight;
+        const s = Math.max(fw / iw, fh / ih), ox = (fw - iw * s) / 2, oy = (fh - ih * s) / 2;
+        const [bx, by, bw, bh] = pop.dataset.box.split(',').map(Number);
+        Object.assign(pop.style, { left: ox + bx * iw * s + 'px', top: oy + by * ih * s + 'px', width: bw * iw * s + 'px', height: bh * ih * s + 'px' });
+      });
+    }
+    pops.forEach(pop => { const ph = $('.frame > img', pop.parentElement); ph.complete ? placePops() : ph.addEventListener('load', placePops, { once: true }); });
+    addEventListener('resize', placePops);
+    if (!reduce && !finePointer && 'IntersectionObserver' in window) {
+      // touch screens: the case lifts out as its card crosses the middle of the screen
+      const popIO = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('is-popped', en.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+      $$('#productGrid .card').forEach(c => popIO.observe(c));
     }
 
     if (reduce) {
@@ -1236,8 +1498,10 @@
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
         g.addColorStop(0, `hsla(${p.hue},100%,62%,${a})`); g.addColorStop(1, `hsla(${p.hue},100%,50%,0)`);
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, Math.PI * 2); ctx.fill();
-        if (p.y < -20 || p.x < -20 || p.x > cw + 20) Object.assign(p, spawn(false));
+        if (p.tmp) { p.vy *= .985; p.vx *= .97; p.life *= .985; }
+        if (p.y < -20 || p.x < -20 || p.x > cw + 20 || (p.tmp && p.life < .05)) { if (p.tmp) p.dead = true; else Object.assign(p, spawn(false)); }
       }
+      if (embers.some(p => p.dead)) embers = embers.filter(p => !p.dead);
       ctx.globalCompositeOperation = 'source-over';
     }
 
@@ -1253,6 +1517,210 @@
 
     /* ---------- About images: drift at different speeds ---------- */
     const aboutFrames = $$('#about .frame');
+
+
+    const kImgs = $$('.kl img', kinetic);
+
+    /* ---------- Lighting a case: flame, jolt, sparks ---------- */
+    function sparkBurst(x, y, n = 20) {
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement('span'); s.className = 'spark';
+        document.body.appendChild(s);
+        const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 50 + Math.random() * 120;
+        const dx = Math.cos(a) * v, dy = Math.sin(a) * v;
+        s.animate([
+          { transform: `translate(${x}px, ${y}px) scale(1)`, opacity: 1 },
+          { transform: `translate(${x + dx}px, ${y + dy}px) scale(.8)`, opacity: 1, offset: .55 },
+          { transform: `translate(${x + dx * 1.2}px, ${y + dy + 90}px) scale(.2)`, opacity: 0 },
+        ], { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.8,.4,1)' }).finished.then(() => s.remove());
+      }
+    }
+    function ignite(lt, hold = 1700) {
+      if (!lt) return;
+      const fr = $('.flame', lt).getBoundingClientRect();
+      const x = fr.left + fr.width / 2, y = fr.bottom;
+      clearTimeout(lt._lit);
+      lt.classList.add('is-lit');
+      lt._lit = setTimeout(() => lt.classList.remove('is-lit'), hold);
+      $('img', lt).animate([{ rotate: '0deg' }, { rotate: '-7deg' }, { rotate: '5deg' }, { rotate: '0deg' }], { duration: 420, easing: 'ease-out' });
+      sparkBurst(x, y);
+      if (lt.closest('#top')) emberBurst(x, y);
+    }
+    function emberBurst(x, y) {
+      const r = cvs.getBoundingClientRect();
+      for (let i = 0; i < 26; i++) embers.push({ x: x - r.left, y: y - r.top, r: Math.random() * 2 + .6, vx: (Math.random() - .5) * 5,
+        vy: -(Math.random() * 4 + 1.5), ph: Math.random() * 6, life: 1, hue: 18 + Math.random() * 30, tmp: true });
+    }
+
+    /* ---------- Hero: cases fly in, float, follow the pointer, scatter on scroll ---------- */
+    const fls = $$('.fl').map((el, i) => ({ el, lt: $('.lt', el), inn: $('.fl-in', el),
+      d: +el.dataset.depth, r: +el.dataset.r, sx: +el.dataset.sx, ph: i * 1.7 }));
+    let hmx = 0, hmy = 0, thmx = 0, thmy = 0;
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      thmx = (e.clientX - r.left) / r.width * 2 - 1; thmy = (e.clientY - r.top) / r.height * 2 - 1;
+    });
+    hero.addEventListener('pointerleave', () => { thmx = thmy = 0; });
+    fls.forEach(f => f.lt.addEventListener('click', () => ignite(f.lt)));
+    document.addEventListener('slay:ready', () => {
+      fls.forEach((f, i) => f.inn.animate([
+        { opacity: 0, transform: `translate3d(${f.sx * 28}vw, 85vh, 0) rotate(${f.sx * -220}deg) scale(.45)` },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 1500, delay: 200 + i * 140, easing: 'cubic-bezier(.16,1.15,.3,1)', fill: 'both' }));
+      // light one now and then, so visitors find out they can
+      let k = 0;
+      setTimeout(() => ignite(fls[0].lt), 2100);
+      setInterval(() => { if (heroVisible && !document.hidden) ignite(fls[(++k) % fls.length].lt, 1400); }, 3600);
+    }, { once: true });
+    function heroFloat(t, y) {
+      hmx = lerp(hmx, thmx, .06); hmy = lerp(hmy, thmy, .06);
+      const p = clamp(y / innerHeight, 0, 1), s = t / 1000;
+      fls.forEach(f => {
+        const bob = Math.sin(s * 1.1 + f.ph) * 11 * (.6 + f.d);
+        const tx = hmx * 40 * f.d + f.sx * p * innerWidth * .35;
+        const ty = hmy * 28 * f.d + bob - p * innerHeight * (.25 + f.d * .35);
+        const rot = f.r + Math.sin(s * .7 + f.ph) * 4 + hmx * 7 * f.d + p * f.sx * 150;
+        f.el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${1 - p * .25})`;
+      });
+    }
+
+    /* ---------- Line-up: pinned scroll show ---------- */
+    const lu = $('#lineup');
+    const luItems = $$('.lu-item', lu), luLts = luItems.map(it => $('.lu-l', it)), luNames = $$('.lu-names span', lu);
+    const luDots = $$('.lu-dots i', lu), luCount = $('.lu-count', lu), luBg = $('.lu-bg', lu);
+    const luCols = luItems.map(it => it.dataset.c.split(' ').map(Number));
+    let luVisible = false, luActive = -1, ltx = 0, lty = 0, tltx = 0, tlty = 0;
+    new IntersectionObserver(([en]) => { luVisible = en.isIntersecting; }).observe(lu);
+    lu.addEventListener('pointermove', e => { tltx = e.clientX / innerWidth * 2 - 1; tlty = e.clientY / innerHeight * 2 - 1; });
+    luLts.forEach(b => b.addEventListener('click', () => ignite(b)));
+    function lineup(t) {
+      const r = lu.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), N = luItems.length;
+      const p = clamp(-r.top / span, 0, 1);
+      const f = clamp(p * (N - 1 + .7) - .35, 0, N - 1);
+      ltx = lerp(ltx, tltx, .07); lty = lerp(lty, tlty, .07);
+      luLts.forEach((el, i) => {
+        const d = f - i, k = clamp((Math.abs(d) - .1) / .8, 0, 1), e = Math.sign(d) * k * k * (3 - 2 * k), ae = Math.abs(e), still = 1 - ae;
+        const bob = still * Math.sin(t / 700 + i) * 10;
+        el.style.transform = `perspective(1100px) translate3d(${-e * 34}vw, calc(${-e * 88}vh + ${bob}px), 0) ` +
+          `rotate(${-e * 70 + still * ltx * 5}deg) rotateY(${e * 75 + still * ltx * 16}deg) rotateX(${still * -lty * 10}deg) scale(${1 - ae * .4})`;
+        el.style.opacity = String(1 - ae * ae * ae);
+      });
+      luNames.forEach((n, i) => {
+        const d = i - f;
+        n.style.transform = `translate3d(${d * 62}vw, 0, 0)`;
+        n.style.opacity = String(clamp(1 - Math.abs(d) * 1.9, 0, 1));
+      });
+      const i0 = Math.floor(f), tt = f - i0, c0 = luCols[i0], c1 = luCols[Math.min(i0 + 1, N - 1)];
+      luBg.style.setProperty('--lu-c', c0.map((c, j) => Math.round(lerp(c, c1[j], tt))).join(' '));
+      const a = Math.round(f);
+      if (a !== luActive) {
+        luItems.forEach((it, i) => it.classList.toggle('is-active', i === a));
+        luDots.forEach((dt, i) => dt.classList.toggle('is-on', i === a));
+        luCount.textContent = String(a + 1).padStart(2, '0');
+        if (luActive !== -1) setTimeout(() => ignite(luLts[a], 1500), 260);
+        luActive = a;
+      }
+    }
+    lineup(0);
+
+    /* ---------- Reel: cases orbit the phone ---------- */
+    const stage = $('.orbit-stage'), orbs = $$('.orb', stage);
+    let orbVisible = false, oa = 0, oboost = 0;
+    orbs.forEach(o => { o.style.left = '50%'; o.style.top = '50%'; });
+    new IntersectionObserver(([en]) => { orbVisible = en.isIntersecting; }).observe(stage);
+    function orbit(t, dy) {
+      oboost = Math.max(oboost * .95, Math.min(Math.abs(dy) * .0016, .05));
+      oa += .006 + oboost;
+      const W = stage.clientWidth, H = stage.clientHeight, R = Math.min(W * .44, H * .5);
+      orbs.forEach((o, i) => {
+        const th = oa + i * Math.PI / 2, z = Math.sin(th);
+        const x = Math.cos(th) * R, y = Math.sin(t / 900 + i * 1.3) * 14 - z * H * .07;
+        o.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${Math.cos(th) * -18 + Math.sin(t / 600 + i) * 6}deg) scale(${.68 + .32 * (z + 1) / 2})`;
+        const back = z < 0; if (o._b !== back) { o._b = back; o.classList.toggle('is-back', back); }
+      });
+    }
+
+    /* ---------- Who took my lighter? Physics pile (Matter.js, loaded when near) ---------- */
+    const pile = $('#pile');
+    $('.pile-hint', pile).textContent = finePointer ? 'Grab one and throw it.' : 'Tap a case to flick it. Tap empty space for more.';
+    let pileStep = null;
+    new IntersectionObserver(([en], o) => {
+      if (!en.isIntersecting) return; o.disconnect();
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js';
+      s.onload = startPile;   // on failure the static pile simply stays
+      document.head.appendChild(s);
+    }, { rootMargin: '500px 0px' }).observe(pile);
+    async function startPile() {
+      const M = window.Matter; if (!M) return;
+      const { Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Query } = M;
+      const stageEl = $('.pile-stage', pile), cv = $('#pileCanvas'), c2 = cv.getContext('2d');
+      const pdpr = Math.min(devicePixelRatio || 1, 2), MAX = 26;
+      const sprites = ['lips', 'r', 'e', 'poker'].map(k => { const im = new Image(); im.src = `assets/cutouts/${k}.webp`; return im; });
+      await Promise.all(sprites.map(im => im.decode().catch(() => {})));
+      const engine = Engine.create(); engine.gravity.y = 1.15;
+      let W = 0, H = 0, walls = [], bodies = [], n = 0, visible = false, rained = false;
+      function size() {
+        W = stageEl.clientWidth; H = stageEl.clientHeight;
+        cv.width = Math.round(W * pdpr); cv.height = Math.round(H * pdpr); c2.setTransform(pdpr, 0, 0, pdpr, 0, 0);
+        if (walls.length) Composite.remove(engine.world, walls);
+        const T = 400;
+        walls = [Bodies.rectangle(W / 2, H + T / 2, W * 4, T, { isStatic: true, friction: .9 }),
+                 Bodies.rectangle(-T / 2, -H, T, H * 5, { isStatic: true }), Bodies.rectangle(W + T / 2, -H, T, H * 5, { isStatic: true })];
+        Composite.add(engine.world, walls);
+        bodies.forEach(b => { if (b.position.x > W - 20) Body.setPosition(b, { x: W - 60, y: b.position.y }); });
+      }
+      const caseH = () => clamp(Math.min(H * .3, W * .34), 120, 240);
+      function add(x, y) {
+        const k = n++ % sprites.length, im = sprites[k], h = caseH() * (.85 + Math.random() * .3), w = h * im.naturalWidth / im.naturalHeight;
+        const b = Bodies.rectangle(x ?? W * (.12 + Math.random() * .76), y ?? -h, w, h,
+          { chamfer: { radius: Math.min(w, h) * .22 }, restitution: .32, friction: .6, frictionAir: .014, density: .002 });
+        b.plugin = { k, w, h };
+        Body.setAngle(b, (Math.random() - .5) * 2.4); Body.setAngularVelocity(b, (Math.random() - .5) * .25);
+        Composite.add(engine.world, b); bodies.push(b);
+        if (bodies.length > MAX) Composite.remove(engine.world, bodies.shift());
+      }
+      const rain = (count, gap = 120) => { for (let i = 0; i < count; i++) setTimeout(() => add(), i * gap); };
+      size(); addEventListener('resize', size);
+      if (finePointer) {
+        // drag and throw; the wheel and touch handlers Matter adds would block page scrolling, so they come off
+        const mouse = Mouse.create(stageEl);
+        stageEl.removeEventListener('wheel', mouse.mousewheel);
+        stageEl.removeEventListener('touchmove', mouse.mousemove);
+        stageEl.removeEventListener('touchstart', mouse.mousedown);
+        stageEl.removeEventListener('touchend', mouse.mouseup);
+        addEventListener('mouseup', mouse.mouseup);
+        Composite.add(engine.world, MouseConstraint.create(engine, { mouse, constraint: { stiffness: .2, damping: .1, render: { visible: false } } }));
+      }
+      // a quick tap or click: flick the case under it, or drop a new one
+      let down = null;
+      stageEl.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+      stageEl.addEventListener('pointerup', e => {
+        if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8 || performance.now() - down.t > 350) { down = null; return; }
+        down = null;
+        const r = stageEl.getBoundingClientRect(), pt = { x: e.clientX - r.left, y: e.clientY - r.top };
+        const hit = Query.point(bodies, pt);
+        if (hit.length) hit.forEach(b => { Body.setVelocity(b, { x: (Math.random() - .5) * 14, y: -15 - Math.random() * 8 }); Body.setAngularVelocity(b, (Math.random() - .5) * .6); });
+        else add(pt.x, -140);
+      });
+      $('#pileMore').addEventListener('click', () => rain(6, 90));
+      new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !rained) { rained = true; rain(14); } }, { threshold: .25 }).observe(pile);
+      pile.classList.add('is-live');
+      let acc = 0, last = performance.now();
+      pileStep = now => {
+        if (!visible) { last = now; return; }
+        acc += Math.min(now - last, 100); last = now;
+        let steps = 0;
+        while (acc >= 1000 / 60 && steps < 4) { Engine.update(engine, 1000 / 60); acc -= 1000 / 60; steps++; }
+        c2.clearRect(0, 0, W, H);
+        c2.shadowColor = 'rgba(0,0,0,.5)'; c2.shadowBlur = 18; c2.shadowOffsetY = 10;
+        bodies.forEach(b => {
+          const { k, w, h } = b.plugin;
+          c2.save(); c2.translate(b.position.x, b.position.y); c2.rotate(b.angle);
+          c2.drawImage(sprites[k], -w / 2, -h / 2, w, h); c2.restore();
+        });
+      };
+    }
 
     /* ---------- One loop drives everything ---------- */
     function frame(t) {
@@ -1272,6 +1740,7 @@
         heroContent.style.translate = `0 ${p * 120}px`;
         heroContent.style.opacity = String(1 - p * 1.1);
         drawEmbers(t);
+        heroFloat(t, y);
 
         if (dy !== 0) { mdir = dy > 0 ? 1 : -1; mboost = Math.min(Math.abs(dy) * .6, 18); }
         mboost *= .92;
@@ -1290,6 +1759,11 @@
           row.style.transform = `translate3d(${x}px,0,0)`;
         });
       }
+
+      if (luVisible) lineup(t);
+      if (orbVisible) orbit(t, dy);
+      if (pileStep) pileStep(t);
+      if (kVisible) { const kt = kinetic.getBoundingClientRect().top / innerHeight; kImgs.forEach((im, j) => { im.style.transform = `rotate(${kt * (j % 2 ? 260 : -260)}deg)`; }); }
 
       aboutFrames.forEach((f, i) => {
         const r = f.getBoundingClientRect();
@@ -1358,7 +1832,8 @@
 
     /* ---------- Fly-to-cart (called by the cart code) ---------- */
     window.slayFly = btn => new Promise(resolve => {
-      const img = btn.closest('.card')?.querySelector('img'), target = $('#cartBtn');
+      const img = btn.closest('.card')?.querySelector('.frame img') || btn.closest('.lu-item')?.querySelector('.lu-l img'), target = $('#cartBtn');
+      const cut = !!img && img.closest('.lu-l');
       btn.textContent = 'Added ✓';
       setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1400);
       if (!img || !target) return resolve();
@@ -1366,13 +1841,14 @@
       const a = img.getBoundingClientRect(), b = target.getBoundingClientRect();
       const ghost = img.cloneNode(); ghost.removeAttribute('loading');
       Object.assign(ghost.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px',
-        objectFit: 'cover', borderRadius: '18px', zIndex: 95, pointerEvents: 'none', boxShadow: '0 20px 60px rgba(255,90,31,.35)' });
+        objectFit: cut ? 'contain' : 'cover', borderRadius: cut ? '0' : '18px', zIndex: 95, pointerEvents: 'none',
+        boxShadow: cut ? 'none' : '0 20px 60px rgba(255,90,31,.35)', filter: cut ? 'drop-shadow(0 20px 30px rgba(255,90,31,.45))' : 'none' });
       document.body.appendChild(ghost);
       const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
       ghost.animate([
-        { transform: 'translate(0,0) scale(1)', opacity: 1, borderRadius: '18px' },
-        { transform: `translate(${dx * .45}px, ${dy * .45 - 120}px) scale(.45) rotate(-8deg)`, opacity: 1, offset: .5 },
-        { transform: `translate(${dx}px, ${dy}px) scale(.06) rotate(12deg)`, opacity: .4, borderRadius: '999px' },
+        { transform: 'translate(0,0) scale(1)', opacity: 1, borderRadius: cut ? '0' : '18px' },
+        { transform: `translate(${dx * .45}px, ${dy * .45 - 120}px) scale(.45) rotate(${cut ? -200 : -8}deg)`, opacity: 1, offset: .5 },
+        { transform: `translate(${dx}px, ${dy}px) scale(.06) rotate(${cut ? -400 : 12}deg)`, opacity: .4, borderRadius: cut ? '0' : '999px' },
       ], { duration: 800, easing: 'cubic-bezier(.55,0,.25,1)' }).finished.then(() => {
         ghost.remove();
         target.classList.remove('nudge'); void target.offsetWidth; target.classList.add('nudge');
