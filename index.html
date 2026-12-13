@@ -153,14 +153,28 @@
     .logo-lg .logo-slay { font-size:64px; } .logo-lg .logo-cla { font-size:16px; padding-bottom:9px; }
     .ar { font-family: "Segoe UI", Tahoma, system-ui, sans-serif; letter-spacing:0 !important; text-transform:none !important; font-stretch:100%; }
 
-    /* ---------- Hero ---------- */
+    /* Hero reel: full-bleed on phones, a tilted 9:16 card on desktop */
     #heroContent { position:relative; z-index:2; pointer-events:none; }
     #heroContent a, #heroContent button, #heroContent h1, #heroContent p { pointer-events:auto; }
-    #top { background:
-      radial-gradient(55% 60% at 76% 44%, rgba(255,90,31,.22), transparent 70%),
-      radial-gradient(45% 45% at 8% 100%, rgba(255,60,10,.12), transparent 70%), #0a0a0a; }
-    .hero-word { position:absolute; right:-3%; top:46%; translate:0 -50%; font-size:clamp(9rem, 33vw, 34rem); line-height:.8;
-                 color:transparent; -webkit-text-stroke:1.5px rgba(242,240,235,.06); pointer-events:none; user-select:none; }
+    .hero-reel { position:absolute; inset:0; overflow:hidden; background:#121212; }
+    .hero-reel video { width:100%; height:100%; object-fit:cover; display:block; }
+    .hero-reel::after { content:""; position:absolute; inset:0; pointer-events:none;
+                        background: linear-gradient(to top, #0a0a0a 6%, rgba(10,10,10,.62) 48%, rgba(10,10,10,.38)); }
+    .hero-reel .reel-sound { display:none; }
+    @media (min-width: 1024px) {
+      .hero-reel { inset:auto; top:50%; right:max(32px, calc((100% - 1320px) / 2 + 32px)); translate:0 -56%; rotate:3deg;
+                   width:clamp(250px, 21vw, 320px); aspect-ratio:9/16; border-radius:28px; border:1px solid rgba(242,240,235,.16);
+                   box-shadow: 0 40px 90px rgba(0,0,0,.65); transition: rotate .6s cubic-bezier(.22,1,.36,1), scale .6s cubic-bezier(.22,1,.36,1); }
+      .hero-reel:hover { rotate:0deg; scale:1.02; }
+      .hero-reel::after { background: linear-gradient(to top, rgba(10,10,10,.55), transparent 32%); }
+      .hero-reel .reel-sound { display:inline-flex; align-items:center; gap:8px; position:absolute; z-index:2; left:14px; bottom:14px; min-height:40px; padding:0 14px;
+                    border-radius:999px; background:rgba(10,10,10,.6); backdrop-filter:blur(8px); color:#f2f0eb; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+                    border:1px solid rgba(242,240,235,.2); transition: background-color .25s, color .25s, transform .2s; }
+      .hero-reel .reel-sound:hover { background:#ff5a1f; color:#0a0a0a; transform: translateY(-2px); }
+      .hero-reel .reel-sound[aria-pressed="true"] { background:#f2f0eb; color:#0a0a0a; }
+    }
+
+    @media (max-width: 389px) { #top h1 { font-size:14.4vw; } }
 
     /* ---------- Lighter cut-outs (shared) ---------- */
     .lt { position:relative; display:block; height:100%; width:max-content; }
@@ -184,35 +198,6 @@
     @keyframes flameDance { 0% { transform: scale(1,1) skewX(0deg); } 50% { transform: scale(.92,1.1) skewX(4deg); } 100% { transform: scale(1.05,.94) skewX(-4deg); } }
     .spark { position:fixed; left:0; top:0; z-index:96; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:999px; pointer-events:none;
              background:#ffc27a; box-shadow:0 0 8px 2px rgba(255,120,40,.85); }
-
-    /* ---------- Hero: floating cases ---------- */
-    .floaters { position:absolute; inset:0; z-index:1; pointer-events:none; }
-    .fl { position:absolute; left:var(--x); top:var(--y); height:var(--h); will-change:transform; }
-    .fl-in { height:100%; }
-    .fl .lt { pointer-events:auto; cursor:pointer; rotate:var(--r, 0deg); }
-    .fl .lt > img { transition: scale .5s cubic-bezier(.34,1.56,.64,1), filter .4s; }
-    .fl .lt:hover > img { scale:1.07; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 28px rgba(255,90,31,.5)); }
-    html.motion .fl .lt { rotate:0deg; }             /* the script drives rotation once motion is on */
-    html.motion .fl-in { opacity:0; }                 /* the entrance brings them in */
-    /* phones: cases fill the top of the hero, above the headline */
-    .fl-e     { --x:52%; --y:2%;  --h:21%; --r: 9deg; }
-    .fl-lips  { --x:79%; --y:6%;  --h:17%; --r:-13deg; }
-    .fl-r     { --x:6%;  --y:5%;  --h:15%; --r:-18deg; }
-    .fl-poker { --x:29%; --y:0%;  --h:14%; --r: 20deg; }
-    @media (max-width: 639px) and (max-height: 720px) {
-      .fl-e { --h:16%; } .fl-lips { --h:13%; } .fl-r { --h:12%; } .fl-poker { --h:11%; }
-    }
-    @media (max-width: 389px) { #top h1 { font-size:14.4vw; } }
-    @media (max-width: 399px) { html.motion .lu-dots { display:none; } }
-    @media (min-width: 640px) {
-      .fl-e { --x:56%; --h:38%; } .fl-lips { --x:80%; --h:31%; } .fl-r { --x:10%; --h:25%; } .fl-poker { --x:34%; --h:23%; }
-    }
-    @media (min-width: 1024px) {
-      .fl-e     { --x:65%; --y:15%; --h:60%; --r: 8deg; }
-      .fl-lips  { --x:83%; --y:37%; --h:46%; --r:-14deg; }
-      .fl-r     { --x:52%; --y:5%;  --h:29%; --r:-22deg; }
-      .fl-poker { --x:85%; --y:2%;  --h:30%; --r: 26deg; }
-    }
 
     /* ---------- Marquee + kinetic band: spinning cases as separators ---------- */
     .mq-l { height:26px; width:auto; align-self:center; animation: spin 2.8s linear infinite; filter: drop-shadow(0 0 6px rgba(255,90,31,.35)); }
@@ -266,6 +251,8 @@
       html.motion .lu-dots { top:calc(9svh + 3px); right:1rem; translate:none; flex-direction:row; }
     }
 
+    @media (max-width: 359px) { html.motion .lu-dots { display:none; } }
+
     /* ---------- Best sellers: the case lifts out of its photo ---------- */
     .pop-wrap { position:relative; }
     .pop { position:absolute; z-index:3; max-width:none; pointer-events:none; opacity:0; transform-origin:50% 92%;
@@ -275,22 +262,6 @@
     .card .frame > img { transition: transform .9s var(--ease-out), filter .5s; }
     .card:hover .frame > img, .card.is-popped .frame > img { filter: brightness(.35) saturate(.5) blur(3px); }
     .card:hover, .card.is-popped { z-index:2; }
-
-    /* ---------- Reel: the phone with cases orbiting it ---------- */
-    .orbit-stage { position:relative; height: clamp(520px, 80vh, 760px); display:flex; align-items:center; justify-content:center; }
-    .phone { position:relative; z-index:2; height:84%; aspect-ratio:9/16; border-radius:36px; padding:8px; background:#141414;
-             border:1px solid #2c2c2c; box-shadow: 0 50px 110px rgba(0,0,0,.65), 0 0 80px rgba(255,90,31,.12); }
-    .phone video { width:100%; height:100%; object-fit:cover; border-radius:28px; display:block; background:#121212; }
-    .reel-sound { display:inline-flex; align-items:center; gap:8px; position:absolute; z-index:2; left:22px; bottom:22px; min-height:44px; padding:0 16px;
-                  border-radius:999px; background:rgba(10,10,10,.62); backdrop-filter:blur(8px); color:#f2f0eb; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-                  border:1px solid rgba(242,240,235,.22); transition: background-color .25s, color .25s, transform .2s; }
-    .reel-sound:hover { background:#ff5a1f; color:#0a0a0a; transform: translateY(-2px); }
-    .reel-sound[aria-pressed="true"] { background:#f2f0eb; color:#0a0a0a; }
-    .orb { position:absolute; height:28%; width:auto; max-width:none; translate:-50% -50%; z-index:3; pointer-events:none; will-change:transform;
-           filter: drop-shadow(0 24px 28px rgba(0,0,0,.6)); transition: filter .4s; }
-    .orb.is-back { z-index:1; filter: brightness(.45) blur(1.5px); }
-    .orb:nth-of-type(1) { left:14%; top:26%; } .orb:nth-of-type(2) { left:86%; top:30%; }
-    .orb:nth-of-type(3) { left:12%; top:76%; } .orb:nth-of-type(4) { left:88%; top:74%; }
 
     /* ---------- Who took my lighter? (physics pile) ---------- */
     .pile { position:relative; height:max(660px, 100svh); border-top:1px solid #1c1c1c; overflow:clip;
@@ -415,18 +386,20 @@
          ========================================================= -->
     <section id="top" class="relative isolate min-h-[calc(100svh-112px)] flex flex-col overflow-clip">
       <div class="absolute inset-0 -z-10">
+        <img src="assets/case-e-fire.jpg" alt="" class="hero-media w-full h-full object-cover" />
         <div id="heroGlow" class="absolute inset-0"></div>
-        <div class="hero-word display" aria-hidden="true">Slay</div>
         <canvas id="embers" class="absolute inset-0 w-full h-full"></canvas>
-        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent"></div>
-      </div>
-
-      <!-- Floating cases. Click (or tap) one to light it. -->
-      <div class="floaters" aria-hidden="true">
-        <div class="fl fl-e"     data-depth="1"   data-r="8"   data-sx=".35"><div class="fl-in"><div class="lt lt-e" data-cursor="Light it"><img src="assets/cutouts/e.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
-        <div class="fl fl-lips"  data-depth=".75" data-r="-14" data-sx="1"><div class="fl-in"><div class="lt lt-lips" data-cursor="Light it"><img src="assets/cutouts/lips.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
-        <div class="fl fl-r"     data-depth=".45" data-r="-22" data-sx="-1"><div class="fl-in"><div class="lt lt-r" data-cursor="Light it"><img src="assets/cutouts/r.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
-        <div class="fl fl-poker" data-depth=".55" data-r="26"  data-sx=".8"><div class="fl-in"><div class="lt lt-poker" data-cursor="Light it"><img src="assets/cutouts/poker.webp" alt="" draggable="false" /><span class="flame"><i></i></span></div></div></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20"></div>
+        <!-- Brand reel: full-bleed on phones, a 9:16 card on desktop. Replace assets/reel.mp4 with a new cut any time. -->
+        <div class="hero-reel" data-cursor="Reel">
+          <video muted loop playsinline preload="auto" poster="assets/reel-poster.jpg" aria-label="Slay Cla brand reel">
+            <source src="assets/reel.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="reel-sound" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
+            <span>Sound off</span>
+          </button>
+        </div>
       </div>
 
       <div id="heroContent" class="mx-auto max-w-wrap w-full px-4 sm:px-8 lg:pr-[420px] flex-1 flex flex-col justify-end pb-16 sm:pb-24 pt-24">
@@ -621,35 +594,6 @@
       </div>
     </section>
 
-
-    <!-- =========================================================
-         REEL — the brand video in a phone, cases orbiting it
-         ========================================================= -->
-    <section id="reel" class="py-24 sm:py-32 overflow-clip scroll-mt-16">
-      <div class="mx-auto max-w-wrap px-4 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-        <div class="lg:col-span-5">
-          <p class="eyebrow text-flame reveal">On the street</p>
-          <h2 class="display text-[clamp(2.4rem,6vw,5rem)] mt-4 reveal" data-delay="1">Seen in the wild</h2>
-          <p class="mt-6 text-smoke text-lg max-w-[44ch] reveal" data-delay="2">Carried every day, shot on the street. New drops land on Instagram first.</p>
-          <a href="https://www.instagram.com/slayclaclay/" target="_blank" rel="noopener" class="btn btn-light mt-10 w-full sm:w-auto reveal" data-delay="3">Follow @slayclaclay <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-        <div class="lg:col-span-7 orbit-stage">
-          <div class="phone">
-            <video id="reelVideo" muted loop playsinline preload="metadata" poster="assets/reel-poster.jpg" aria-label="Slay Cla brand reel">
-              <source src="assets/reel.mp4" type="video/mp4" />
-            </video>
-            <button type="button" class="reel-sound" aria-pressed="false">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 010 6"/></svg>
-              <span>Sound off</span>
-            </button>
-          </div>
-          <img class="orb" src="assets/cutouts/lips.webp" alt="" loading="lazy" />
-          <img class="orb" src="assets/cutouts/r.webp" alt="" loading="lazy" />
-          <img class="orb" src="assets/cutouts/e.webp" alt="" loading="lazy" />
-          <img class="orb" src="assets/cutouts/poker.webp" alt="" loading="lazy" />
-        </div>
-      </div>
-    </section>
 
     <!-- =========================================================
          ABOUT / CUSTOM ORDERS BAND
@@ -1379,18 +1323,17 @@
     }
 
     /* ---------- Reel: loads as it nears the screen, plays only while on screen ---------- */
-    const reel = $('#reelVideo'), snd = $('.reel-sound');
+    const reel = $('.hero-reel video'), snd = $('.hero-reel .reel-sound');
     if (reel) {
       snd?.addEventListener('click', () => {
         reel.muted = !reel.muted; if (!reel.muted) reel.play().catch(() => {});
         snd.setAttribute('aria-pressed', String(!reel.muted));
         snd.querySelector('span').textContent = reel.muted ? 'Sound off' : 'Sound on';
       });
-      if (reduce) { reel.controls = true; if (snd) snd.style.display = 'none'; }   // visitor starts it with the built-in controls
+      if (reduce) reel.removeAttribute('autoplay');   // still poster; the sound button starts it
       else if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([en], o) => { if (en.isIntersecting) { reel.preload = 'auto'; o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(reel);
         new IntersectionObserver(([en]) => { if (en.isIntersecting) reel.play().catch(() => {}); else reel.pause(); }, { threshold: .2 }).observe(reel);
-      }
+      } else reel.play().catch(() => {});
     }
 
     /* ---------- Best sellers: place each lift-out case exactly over its photo ---------- */
@@ -1552,38 +1495,6 @@
         vy: -(Math.random() * 4 + 1.5), ph: Math.random() * 6, life: 1, hue: 18 + Math.random() * 30, tmp: true });
     }
 
-    /* ---------- Hero: cases fly in, float, follow the pointer, scatter on scroll ---------- */
-    const fls = $$('.fl').map((el, i) => ({ el, lt: $('.lt', el), inn: $('.fl-in', el),
-      d: +el.dataset.depth, r: +el.dataset.r, sx: +el.dataset.sx, ph: i * 1.7 }));
-    let hmx = 0, hmy = 0, thmx = 0, thmy = 0;
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      thmx = (e.clientX - r.left) / r.width * 2 - 1; thmy = (e.clientY - r.top) / r.height * 2 - 1;
-    });
-    hero.addEventListener('pointerleave', () => { thmx = thmy = 0; });
-    fls.forEach(f => f.lt.addEventListener('click', () => ignite(f.lt)));
-    document.addEventListener('slay:ready', () => {
-      fls.forEach((f, i) => f.inn.animate([
-        { opacity: 0, transform: `translate3d(${f.sx * 28}vw, 85vh, 0) rotate(${f.sx * -220}deg) scale(.45)` },
-        { opacity: 1, transform: 'none' },
-      ], { duration: 1500, delay: 200 + i * 140, easing: 'cubic-bezier(.16,1.15,.3,1)', fill: 'both' }));
-      // light one now and then, so visitors find out they can
-      let k = 0;
-      setTimeout(() => ignite(fls[0].lt), 2100);
-      setInterval(() => { if (heroVisible && !document.hidden) ignite(fls[(++k) % fls.length].lt, 1400); }, 3600);
-    }, { once: true });
-    function heroFloat(t, y) {
-      hmx = lerp(hmx, thmx, .06); hmy = lerp(hmy, thmy, .06);
-      const p = clamp(y / innerHeight, 0, 1), s = t / 1000;
-      fls.forEach(f => {
-        const bob = Math.sin(s * 1.1 + f.ph) * 11 * (.6 + f.d);
-        const tx = hmx * 40 * f.d + f.sx * p * innerWidth * .35;
-        const ty = hmy * 28 * f.d + bob - p * innerHeight * (.25 + f.d * .35);
-        const rot = f.r + Math.sin(s * .7 + f.ph) * 4 + hmx * 7 * f.d + p * f.sx * 150;
-        f.el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${1 - p * .25})`;
-      });
-    }
-
     /* ---------- Line-up: pinned scroll show ---------- */
     const lu = $('#lineup');
     const luItems = $$('.lu-item', lu), luLts = luItems.map(it => $('.lu-l', it)), luNames = $$('.lu-names span', lu);
@@ -1622,23 +1533,6 @@
       }
     }
     lineup(0);
-
-    /* ---------- Reel: cases orbit the phone ---------- */
-    const stage = $('.orbit-stage'), orbs = $$('.orb', stage);
-    let orbVisible = false, oa = 0, oboost = 0;
-    orbs.forEach(o => { o.style.left = '50%'; o.style.top = '50%'; });
-    new IntersectionObserver(([en]) => { orbVisible = en.isIntersecting; }).observe(stage);
-    function orbit(t, dy) {
-      oboost = Math.max(oboost * .95, Math.min(Math.abs(dy) * .0016, .05));
-      oa += .006 + oboost;
-      const W = stage.clientWidth, H = stage.clientHeight, R = Math.min(W * .44, H * .5);
-      orbs.forEach((o, i) => {
-        const th = oa + i * Math.PI / 2, z = Math.sin(th);
-        const x = Math.cos(th) * R, y = Math.sin(t / 900 + i * 1.3) * 14 - z * H * .07;
-        o.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${Math.cos(th) * -18 + Math.sin(t / 600 + i) * 6}deg) scale(${.68 + .32 * (z + 1) / 2})`;
-        const back = z < 0; if (o._b !== back) { o._b = back; o.classList.toggle('is-back', back); }
-      });
-    }
 
     /* ---------- Who took my lighter? Physics pile (Matter.js, loaded when near) ---------- */
     const pile = $('#pile');
@@ -1740,7 +1634,6 @@
         heroContent.style.translate = `0 ${p * 120}px`;
         heroContent.style.opacity = String(1 - p * 1.1);
         drawEmbers(t);
-        heroFloat(t, y);
 
         if (dy !== 0) { mdir = dy > 0 ? 1 : -1; mboost = Math.min(Math.abs(dy) * .6, 18); }
         mboost *= .92;
@@ -1761,7 +1654,6 @@
       }
 
       if (luVisible) lineup(t);
-      if (orbVisible) orbit(t, dy);
       if (pileStep) pileStep(t);
       if (kVisible) { const kt = kinetic.getBoundingClientRect().top / innerHeight; kImgs.forEach((im, j) => { im.style.transform = `rotate(${kt * (j % 2 ? 260 : -260)}deg)`; }); }
 
